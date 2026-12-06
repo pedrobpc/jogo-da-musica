@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">O derradeiro jogo da música</title>
+  <desc id="desc">Disco azul com uma nota musical ciano</desc>
+  <defs>
+    <linearGradient id="disc" x1="20" y1="18" x2="140" y2="145" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16414b"/>
+      <stop offset="1" stop-color="#0a2830"/>
+    </linearGradient>
+    <linearGradient id="note" x1="69" y1="47" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9cecf1"/>
+      <stop offset="1" stop-color="#56c6d6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="67" fill="url(#disc)" stroke="#56c6d6" stroke-width="4"/>
+  <circle cx="80" cy="80" r="53" fill="none" stroke="#56c6d6" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="80" cy="80" r="7" fill="#9cecf1" fill-opacity=".72"/>
+  <path d="M99 43v47.5a15.5 15.5 0 1 1-8-13.6V57.8l-23 5.1v34.6a15.5 15.5 0 1 1-8-13.6V56.5a8 8 0 0 1 6.2-7.8l22.4-5A8 8 0 0 1 99 43Z" fill="url(#note)"/>
+</svg>
+
