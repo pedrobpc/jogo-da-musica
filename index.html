@@ -1330,7 +1330,7 @@ function renderMonitor(){
     return;
   }
   if(r.status==='reveal'||r.status==='done'){
-    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}${monitorRenderPeople()}</div>`;
+    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}${monitorRenderPeople()}</div>`;
     if(r.owner_revealed && monitorTomatoRoundId!==r.id){
       monitorTomatoRoundId=r.id;
       requestAnimationFrame(()=>setTimeout(monitorTomatoRain,120));
