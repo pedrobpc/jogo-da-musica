@@ -361,8 +361,14 @@
 .monitor-timer{font-size:clamp(130px,22vw,330px);line-height:.78;font-weight:1000;letter-spacing:-.1em;font-variant-numeric:tabular-nums;text-shadow:0 0 45px rgba(255,60,172,.16)}
 .monitor-timer small{font-size:clamp(16px,2vw,28px);letter-spacing:.18em;color:var(--muted);margin-left:12px}
 .monitor-timebar{height:16px;background:#17171e;border-radius:999px;overflow:hidden;width:min(1250px,94%);margin:34px auto 0;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+.monitor-timebar{margin-top:8px}
 .monitor-timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));transition:width .18s linear}
 .monitor-progress-meta{display:flex;justify-content:space-between;width:min(1250px,94%);margin:9px auto 0;color:#858691;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.monitor-missing-votes{width:min(1250px,94%);margin:22px auto 0;text-align:left}
+.monitor-missing-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.monitor-missing-player{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(242,185,87,.2);border-radius:999px;background:rgba(242,185,87,.06);color:var(--soft);font-size:13px}
+.monitor-missing-player i{font-style:normal;font-size:19px}
+.monitor-all-voted{color:#a4d7ad;font-size:13px}
 .monitor-reveal-grid{display:grid;grid-template-columns:minmax(260px,390px) minmax(0,1fr);gap:42px;align-items:center;text-align:left}
 .monitor-song-art{width:min(100%,360px);aspect-ratio:1;border-radius:28px;object-fit:cover;border:1px solid var(--line);box-shadow:0 25px 80px rgba(0,0,0,.45)}
 .monitor-song-title{font-family:Aptos,"Aptos Display","Segoe UI",Arial,sans-serif;font-size:clamp(30px,4.3vw,68px);font-weight:950;line-height:.98;letter-spacing:-.055em;margin:0 0 8px}
@@ -594,7 +600,7 @@ html,body{background:var(--bg);color:var(--text)}
   <div id="tab-players" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 2 · PARTICIPANTES</div><div class="section-title" style="font-size:25px">Conexão e retorno dos jogadores</div><p class="muted">“Ativo agora” significa que o aparelho enviou um sinal nos últimos 45 segundos. Em celulares com a tela em segundo plano, o navegador pode pausar os sinais.</p><div id="aPlayersConnections"></div><div class="hr"></div><div class="section-title" style="font-size:22px">Vincular nomes da planilha</div><p class="muted">Associe cada nome de dono da planilha ao nome escolhido pelo jogador ao entrar ou ao Administrador como jogador próprio. A associação será aplicada automaticamente a todas as músicas com esse nome. Se os nomes forem iguais, o vínculo é sugerido automaticamente.</p><div id="mappingGrid" class="mapping-grid" style="grid-template-columns:1fr"></div><div class="actions" style="margin-top:13px"><button class="btn" id="applyMapping">Salvar vínculos</button></div><div class="hr"></div><div id="aPlayersTable"></div></div></div>
   <div id="tab-songs" class="tab-pane"><div class="card"><div class="eyebrow">ETAPA 1 · PREPARAR A LISTA</div><div class="section-title" style="font-size:25px">Músicas da partida</div><div class="grid grid-2" style="margin-top:13px"><div class="field"><label>LINK DO SPOTIFY</label><input id="sSpotify" placeholder="https://open.spotify.com/track/..."/></div><div class="field"><label>DONO(S) DA MÚSICA</label><input id="sOwner" placeholder="Ex.: Ana | Bruno"></div></div><div class="actions" style="margin-top:12px"><button class="btn" id="addSong">Adicionar pelo Spotify</button><button class="btn secondary" id="importBtn">Importar CSV</button><input type="file" id="csvFile" accept=".csv,text/csv" hidden></div><div class="csv-help" style="margin-top:10px">CSV: colunas <b>url</b> e <b>nome</b> (ou <b>donos</b>). Para vários donos, separe os nomes com <b>|</b>. Título, artista e capa vêm do Spotify.</div><div id="csvProgress" class="csv-import-progress hidden" role="status" aria-live="polite"><div id="csvProgressLabel" class="tiny">Aguardando arquivo…</div><div class="csv-import-track"><div id="csvProgressFill" class="csv-import-fill"></div></div><div id="csvProgressDetail" class="tiny" style="margin-top:7px"></div></div><div class="actions" style="margin-top:12px"><button class="btn danger" id="deleteAllSongsBtn" disabled>Excluir todas as músicas</button><span class="tiny">Exclusão definitiva; disponível quando não houver histórico de rodadas.</span></div><div class="hr"></div><div id="aSongsTable"></div></div></div>
   <div id="tab-scoreboard" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 4 · ACOMPANHAR</div><div class="section-title" style="font-size:25px">Pontuação rodada a rodada</div><p class="muted">Somente o adm vê esta tela. Cada acerto vale 1 ponto, inclusive quando o jogador vota em si mesmo.</p><div id="adminMappingAudit" style="margin-top:14px"></div><div id="adminCurrentRanking" style="margin-top:18px"></div><div id="adminScoreboard" style="margin-top:18px"></div></div></div>
-  <div id="tab-ranking" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 5 · FINAL</div><div class="section-title" style="font-size:25px">Rankings e encerramento</div><p class="muted">Depois de tocar todas as músicas, mostre primeiro as reações da turma e depois revele as posições dos jogadores.</p><div class="actions" style="margin:13px 0"><button class="btn danger" id="endGameBtn">Encerrar partida</button><button class="btn" id="nextRankBtn">Revelar próxima colocação</button><button class="btn secondary" id="exportImgBtn">Exportar imagem PNG</button><button class="btn secondary" id="restartGameBtn">Reiniciar partida</button></div><p class="restart-note">Reiniciar apaga rodadas, votos, reações e placares. Mantém as músicas, seus donos e os participantes desta sala.</p><div id="rankAdmin"></div></div></div>
+  <div id="tab-ranking" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 5 · FINAL</div><div class="section-title" style="font-size:25px">Rankings e encerramento</div><p class="muted">Depois de tocar todas as músicas, mostre primeiro as reações da turma e depois revele as posições dos jogadores. Você também pode encerrar antes para facilitar o QA.</p><div class="actions" style="margin:13px 0"><button class="btn danger" id="endGameBtn">Encerrar partida</button><button class="btn" id="nextRankBtn">Revelar próxima colocação</button><button class="btn secondary" id="exportImgBtn">Exportar imagem PNG</button><button class="btn secondary" id="restartGameBtn">Reiniciar partida</button></div><p class="restart-note">Reiniciar apaga rodadas, votos, reações e placares. Mantém as músicas, seus donos e os participantes desta sala.</p><div id="rankAdmin"></div></div></div>
 </section>
 </main></div>
 
@@ -751,8 +757,10 @@ async function refreshRoundProgress(){
     return;
   }
   try{
-    const p=rpcRow(await rpc('get_round_progress',{p_round_id:pubState.round.id}))||{};
-    publicProgress={answered:Number(p.answered_count||0),total:Number(p.total_players||pubState.players.filter(x=>!x.is_admin_owner).length||0),missing_players:[]};
+    const progressRpc=monitorMode?'get_monitor_round_progress':'get_round_progress';
+    const p=rpcRow(await rpc(progressRpc,{p_round_id:pubState.round.id}))||{};
+    publicProgress={answered:Number(p.answered_count||0),total:Number(p.total_players||pubState.players.filter(x=>!x.is_admin_owner).length||0),missing_players:Array.isArray(p.missing_players)?p.missing_players:[]};
+    if(monitorMode)updateMonitorMissingPlayers();
     if(player?.id && voteConfirmedRoundId===pubState.round.id){
       try{
         const pp=rpcRow(await rpc('get_round_missing_players',{p_round_id:pubState.round.id,p_session_token:sessionToken()}))||{};
@@ -1322,6 +1330,7 @@ function renderMonitor(){
       <div class="monitor-timer" id="monitorTimer">${sec}<small>SEGUNDOS</small></div>
       <div class="monitor-timebar"><i id="monitorTimebarFill" style="width:${pct}%"></i></div>
       <div class="monitor-progress-meta"><span>Tempo restante</span><span id="monitorPlayedProgress">${gpct}% da partida concluída</span></div>
+      <div id="monitorMissingPlayers">${monitorMissingPlayersMarkup()}</div>
     </div>`;
     return;
   }
@@ -1330,7 +1339,8 @@ function renderMonitor(){
     return;
   }
   if(r.status==='reveal'||r.status==='done'){
-    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}${monitorRenderPeople()}</div>`;
+    const ownerIsRevealed=r.owner_revealed===true||String(r.owner_revealed).toLowerCase()==='true';
+    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}${ownerIsRevealed?monitorRenderPeople():''}</div>`;
     if(r.owner_revealed && monitorTomatoRoundId!==r.id){
       monitorTomatoRoundId=r.id;
       requestAnimationFrame(()=>setTimeout(monitorTomatoRain,120));
@@ -1353,6 +1363,7 @@ async function enterMonitor(){
     game={id:g[0].game_id,code:g[0].game_code,title:g[0].title,phase:g[0].phase,round_no:g[0].round_no,current_round_id:g[0].current_round_id,final_reveal_rank:g[0].final_reveal_rank};
     player=null;adminMode=false;adminPassword='';monitorRoundPeople=[];monitorTomatoRoundId=null;monitorRankRevealSeen=new Set();
     lastPublicRoundId=null;voteConfirmedRoundId=null;localVote=null;
+    publicProgress={answered:0,total:0,missing_players:[]};
     pubState={players:[],round:null,rankings:[],roundResults:[]};
     setMonitorMode(true);updateUrl();$('monitorModal').classList.remove('show');showScreen('monitorScreen');
     await subscribe();await refreshPublic();startTicker();
@@ -1411,6 +1422,11 @@ function updateMonitorTicker(){
   fill.style.width=roundTimePercent(r)+'%';
   progress.textContent=`${gameProgressPercent()}% da partida concluída`;
 }
+function monitorMissingPlayersMarkup(){
+  const missing=publicProgress.missing_players||[];
+  return `<div class="monitor-missing-votes"><div class="monitor-kicker">AINDA NÃO VOTARAM · ${missing.length}</div><div class="monitor-missing-list">${missing.length?missing.map(p=>`<span class="monitor-missing-player"><i>${esc(p.avatar_emoji||'😀')}</i>${esc(p.name||'')}</span>`).join(''):'<span class="monitor-all-voted">Todo mundo já votou.</span>'}</div></div>`;
+}
+function updateMonitorMissingPlayers(){const node=$('monitorMissingPlayers');if(node)node.innerHTML=monitorMissingPlayersMarkup()}
 async function createOrEnterAdmin(){try{if(!sb && !(await connect()))return;const mode=$('adminMode').value,pass=$('adminPassword').value; if(pass.length<6)return alert('Use uma senha de pelo menos 6 caracteres.');let g;if(mode==='create'){const data=await rpc('create_game',{p_title:$('adminTitle').value.trim()||'O Derradeiro Jogo da Música — edição anual',p_password:pass});if(!data?.[0]?.game_id||!data?.[0]?.game_code)throw new Error('A nova sala foi criada, mas o Supabase não retornou seus dados.');if(channel){await sb.removeChannel(channel);channel=null}clearInterval(progressTimer);progressTimer=null;selectedNextSongId=null;mappingPlayers=[];mappingOwners=[];lastPublicRoundId=null;voteConfirmedRoundId=null;finalRainSeenRanks=new Set();pubState={players:[],round:null,rankings:[],roundResults:[]};adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,mappingAudit:null,connections:[]};game={id:data[0].game_id,code:data[0].game_code};adminPassword=pass}else{const code=$('adminCode').value.trim().toUpperCase();const q=await rpc('get_game_by_code',{p_code:code});if(!q?.length)return alert('Sala não encontrada.');game={id:q[0].game_id,code:q[0].game_code};if(!(await rpc('verify_admin',{p_game_id:game.id,p_password:pass})))return alert('Senha administrativa inválida.');adminPassword=pass} adminMode=true;setSessionMode('admin');updateUrl();$('adminModal').classList.remove('show');showScreen('adminScreen');await subscribe();await refreshPublic();await refreshAdmin();document.querySelector(`[data-tab="${adminState.game?.phase==="lobby"?"songs":"control"}"]`)?.click();startAdminConnectionsPolling()}catch(e){$('adminMsg').textContent=e.message||'Erro administrativo.'}}
 async function startRound(){
   if(adminBusy)return;
