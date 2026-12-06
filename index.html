@@ -206,6 +206,10 @@
 }
 .time-progress{margin-top:8px}
 .time-progress>div{transition:width .18s linear}
+.player-countdown{width:min(250px,38vw);text-align:right}
+.player-countdown .time-progress{margin-top:2px}
+.player-countdown .progress-label{margin-top:4px}
+.player-countdown .progress-label span:first-child{margin-right:auto}
 #pResults .reveal-answer{margin-top:5px;padding:14px 12px}
 #pResults .answer .song{font-size:clamp(19px,5.4vw,28px);line-height:1.08;margin:10px 0 3px}
 #pResults .answer .artist{font-size:13px}
@@ -319,7 +323,15 @@
   box-shadow:0 0 14px rgba(74,222,128,.32)!important;
 }
 #pResults .bar-row:not(.correct-bar) .bar i{
-  background:linear-gradient(90deg,var(--pink),var(--purple))!important;
+  background:linear-gradient(90deg,#b91c1c 0%,#ef4444 52%,#fca5a5 100%)!important;
+  box-shadow:none!important;
+}
+.monitor-bars .bar-row.correct-bar .bar i{
+  background:linear-gradient(90deg,#15803d 0%,#22c55e 48%,#86efac 100%)!important;
+  box-shadow:0 0 14px rgba(74,222,128,.32)!important;
+}
+.monitor-bars .bar-row:not(.correct-bar) .bar i{
+  background:linear-gradient(90deg,#b91c1c 0%,#ef4444 52%,#fca5a5 100%)!important;
   box-shadow:none!important;
 }
 #pFinal .card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
@@ -398,7 +410,7 @@
 @media(max-width:700px){
   .monitor-stage{padding:18px 12px}
   .monitor-timer{font-size:clamp(110px,29vw,210px)}
-  .monitor-timebar{height:10px;margin-top:24px}
+  .monitor-timebar{height:10px;margin-top:8px}
   .monitor-bars .bar-row{grid-template-columns:100px 1fr 32px;gap:7px}
   .monitor-bars .bar{height:19px}
 }
@@ -528,8 +540,8 @@ html,body{background:var(--bg);color:var(--text)}
 
 <section id="playerScreen" class="screen">
   <div id="pRoundArea">
-    <div class="status"><div><div class="eyebrow" id="pEyebrow">SALA</div><div class="section-title" id="pRoundTitle">Conectando…</div><div class="tiny" id="pMsg"></div></div><div style="text-align:right"><div class="timer" id="pTimer">—<small>AGUARDE</small></div></div></div>
-    <div class="progress-label"><span>PROGRESSO DA PARTIDA</span><span id="pProgressText">0% concluído</span></div><div class="time-progress"><div id="pTimeProgress"></div></div><div class="spacer"></div>
+    <div class="status"><div><div class="eyebrow" id="pEyebrow">SALA</div><div class="section-title" id="pRoundTitle">Conectando…</div><div class="tiny" id="pMsg"></div></div><div class="player-countdown"><div class="timer" id="pTimer">—<small>AGUARDE</small></div><div class="time-progress"><div id="pTimeProgress"></div></div><div class="progress-label"><span>TEMPO RESTANTE</span><span id="pTimeText">—</span></div></div></div>
+    <div class="progress-label"><span>PROGRESSO DA PARTIDA</span><span id="pProgressText">0% concluído</span></div><div class="progress"><div id="pProgress"></div></div><div class="spacer"></div>
     <div id="pVote" class="card hidden"><div class="eyebrow">QUEM É UM DOS DONOS?</div><div class="section-title" style="font-size:29px">Escolha uma pessoa</div><p class="muted">Você não verá o título, o artista ou a resposta.</p><div id="pVotePlayers" class="player-list"></div><div class="actions" style="justify-content:space-between;margin-top:17px"><div class="tiny" id="pVoteState">Nenhum voto</div><button class="btn secondary" id="pConfirm" disabled>Confirmar voto</button></div></div>
     <div id="pWait" class="card hidden" style="text-align:center;padding:38px 18px">
   <div class="eyebrow">VOTO REGISTRADO</div>
@@ -541,7 +553,7 @@ html,body{background:var(--bg);color:var(--text)}
 </div>
     <div id="pResults" class="hidden"></div>
   </div>
-  <div id="pTimeout" class="card hidden timeout-card"><div class="timeout-title">Peça ao administrador mais tempo.</div></div>
+  <div id="pTimeout" class="card hidden timeout-card"><div class="timeout-title">IMPLORE ao maravilhoso adm por mais tempo!!!</div></div>
   <div id="pFinal" class="hidden"></div>
   <div id="pLobby" class="player-lobby-dock hidden"><button id="pLobbyToggle" class="lobby-toggle" type="button" aria-expanded="false"><span><span class="eyebrow">LOBBY</span><span class="tiny" id="pLobbyCount">0 jogadores</span></span><span class="lobby-chevron">⌃</span></button><div id="pLobbyPlayers" class="pill-row lobby-body"></div></div>
 </section>
@@ -579,7 +591,7 @@ html,body{background:var(--bg);color:var(--text)}
     </div>
     <div class="card" style="margin-top:13px"><div class="eyebrow">RESULTADO</div><div id="aResult" class="muted">Nenhum resultado disponível.</div></div>
   </div>
-  <div id="tab-players" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 2 · PARTICIPANTES</div><div class="section-title" style="font-size:25px">Conexão e retorno dos jogadores</div><p class="muted">“Ativo agora” significa que o aparelho enviou um sinal nos últimos 45 segundos. Em celulares com a tela em segundo plano, o navegador pode pausar os sinais.</p><div id="aPlayersConnections"></div><div class="hr"></div><div class="section-title" style="font-size:22px">Vincular nomes da planilha</div><p class="muted">Associe cada nome de dono da planilha ao nome escolhido pelo jogador ao entrar. A associação será aplicada automaticamente a todas as músicas com esse nome. Se os nomes forem iguais, o vínculo é sugerido automaticamente.</p><div id="mappingGrid" class="mapping-grid" style="grid-template-columns:1fr"></div><div class="actions" style="margin-top:13px"><button class="btn" id="applyMapping">Salvar vínculos</button></div><div class="hr"></div><div id="aPlayersTable"></div></div></div>
+  <div id="tab-players" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 2 · PARTICIPANTES</div><div class="section-title" style="font-size:25px">Conexão e retorno dos jogadores</div><p class="muted">“Ativo agora” significa que o aparelho enviou um sinal nos últimos 45 segundos. Em celulares com a tela em segundo plano, o navegador pode pausar os sinais.</p><div id="aPlayersConnections"></div><div class="hr"></div><div class="section-title" style="font-size:22px">Vincular nomes da planilha</div><p class="muted">Associe cada nome de dono da planilha ao nome escolhido pelo jogador ao entrar ou ao Administrador como jogador próprio. A associação será aplicada automaticamente a todas as músicas com esse nome. Se os nomes forem iguais, o vínculo é sugerido automaticamente.</p><div id="mappingGrid" class="mapping-grid" style="grid-template-columns:1fr"></div><div class="actions" style="margin-top:13px"><button class="btn" id="applyMapping">Salvar vínculos</button></div><div class="hr"></div><div id="aPlayersTable"></div></div></div>
   <div id="tab-songs" class="tab-pane"><div class="card"><div class="eyebrow">ETAPA 1 · PREPARAR A LISTA</div><div class="section-title" style="font-size:25px">Músicas da partida</div><div class="grid grid-2" style="margin-top:13px"><div class="field"><label>LINK DO SPOTIFY</label><input id="sSpotify" placeholder="https://open.spotify.com/track/..."/></div><div class="field"><label>DONO(S) DA MÚSICA</label><input id="sOwner" placeholder="Ex.: Ana | Bruno"></div></div><div class="actions" style="margin-top:12px"><button class="btn" id="addSong">Adicionar pelo Spotify</button><button class="btn secondary" id="importBtn">Importar CSV</button><input type="file" id="csvFile" accept=".csv,text/csv" hidden></div><div class="csv-help" style="margin-top:10px">CSV: colunas <b>url</b> e <b>nome</b> (ou <b>donos</b>). Para vários donos, separe os nomes com <b>|</b>. Título, artista e capa vêm do Spotify.</div><div id="csvProgress" class="csv-import-progress hidden" role="status" aria-live="polite"><div id="csvProgressLabel" class="tiny">Aguardando arquivo…</div><div class="csv-import-track"><div id="csvProgressFill" class="csv-import-fill"></div></div><div id="csvProgressDetail" class="tiny" style="margin-top:7px"></div></div><div class="actions" style="margin-top:12px"><button class="btn danger" id="deleteAllSongsBtn" disabled>Excluir todas as músicas</button><span class="tiny">Exclusão definitiva; disponível quando não houver histórico de rodadas.</span></div><div class="hr"></div><div id="aSongsTable"></div></div></div>
   <div id="tab-scoreboard" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 4 · ACOMPANHAR</div><div class="section-title" style="font-size:25px">Pontuação rodada a rodada</div><p class="muted">Somente o adm vê esta tela. Cada acerto vale 1 ponto, inclusive quando o jogador vota em si mesmo.</p><div id="adminMappingAudit" style="margin-top:14px"></div><div id="adminCurrentRanking" style="margin-top:18px"></div><div id="adminScoreboard" style="margin-top:18px"></div></div></div>
   <div id="tab-ranking" class="tab-pane hidden"><div class="card"><div class="eyebrow">ETAPA 5 · FINAL</div><div class="section-title" style="font-size:25px">Rankings e encerramento</div><p class="muted">Depois de tocar todas as músicas, mostre primeiro as reações da turma e depois revele as posições dos jogadores.</p><div class="actions" style="margin:13px 0"><button class="btn danger" id="endGameBtn">Encerrar partida</button><button class="btn" id="nextRankBtn">Revelar próxima colocação</button><button class="btn secondary" id="exportImgBtn">Exportar imagem PNG</button><button class="btn secondary" id="restartGameBtn">Reiniciar partida</button></div><p class="restart-note">Reiniciar apaga rodadas, votos, reações e placares. Mantém as músicas, seus donos e os participantes desta sala.</p><div id="rankAdmin"></div></div></div>
@@ -620,7 +632,7 @@ const APP_NAME='o derradeiro jogo da música';
 const APP_BUILD='v7.7.0-amber-music-tools';
 const AVATARS=['😀', '😎', '🤠', '🥳', '🤩', '😈', '👑', '🥸', '🪩', '🎸', '🎧', '🔥', '💿', '🕺', '💃', '🦄', '👽', '🤖', '🍒', '🌈', '⭐', '🫶', '💜', '❤️', '🐶', '🐱', '🦊', '🐸', '🐵', '🐼', '🐻', '🐨', '🐯', '🦁', '🐷', '🐮', '🐧', '🦉', '🦋', '🐢', '🐙', '🦈', '🦥', '🦦'];
 let selectedAvatar=localStorage.getItem('jdm_avatar')||'😀';
-let sb=null, channel=null, game=null, player=null, adminPassword='', adminMode=false, monitorMode=false, localVote=null, ticker=null, autoTimer=null, revealShown=false, playerPresenceTimer=null, adminConnectionsTimer=null, heartbeatBusy=false, reactionPollBusy=false, reactionSubmitBusy=false, lastReactionPollAt=0;
+let sb=null, channel=null, game=null, player=null, adminPassword='', adminMode=false, monitorMode=false, localVote=null, ticker=null, autoTimer=null, revealShown=false, playerPresenceTimer=null, adminConnectionsTimer=null, heartbeatBusy=false, reactionPollBusy=false, reactionSubmitBusy=false, lastReactionPollAt=0, publicRefreshPromise=null, publicRefreshQueued=false;
 let lastPublicRoundId=null, voteConfirmedRoundId=null, publicProgress={answered:0,total:0,missing_players:[]}, progressTimer=null, gameProgress={played:0,total:0};
 let monitorRoundPeople=[], monitorTomatoRoundId=null, monitorRankRevealSeen=new Set();
 let introShownGameId=null, adminBusy=false;
@@ -708,7 +720,7 @@ function updateUrl(){
   history.replaceState({},'',location.pathname+qs);
 }
 function renderLobbyPlayers(){
-  const arr=pubState.players||[];
+  const arr=(pubState.players||[]).filter(p=>!p.is_admin_owner);
   $('pLobbyPlayers').innerHTML=arr.length?arr.map(p=>`<span class="pill">${esc(p.avatar_emoji||'😀')} ${esc(p.name)}</span>`).join(''):'<span class="tiny">Ninguém entrou ainda.</span>';
   if($('pLobbyCount')){
     if(pubState.round?.status==='voting') $('pLobbyCount').textContent=`${publicProgress.answered} de ${publicProgress.total} responderam`;
@@ -731,7 +743,7 @@ function timerUI(el,sec,total){
 function publicRound(r){if(!r)return null;return r}
 async function refreshRoundProgress(){
   if(!game||!pubState.round||pubState.round.status!=='voting'){
-    publicProgress={answered:0,total:pubState.players?.length||0,missing_players:[]};
+    publicProgress={answered:0,total:(pubState.players||[]).filter(p=>!p.is_admin_owner).length,missing_players:[]};
     renderLobbyPlayers();
     if($('aMissing')) $('aMissing').innerHTML='';
     if($('pWaitProgress')) $('pWaitProgress').textContent='';
@@ -740,7 +752,7 @@ async function refreshRoundProgress(){
   }
   try{
     const p=rpcRow(await rpc('get_round_progress',{p_round_id:pubState.round.id}))||{};
-    publicProgress={answered:Number(p.answered_count||0),total:Number(p.total_players||pubState.players.length||0),missing_players:[]};
+    publicProgress={answered:Number(p.answered_count||0),total:Number(p.total_players||pubState.players.filter(x=>!x.is_admin_owner).length||0),missing_players:[]};
     if(player?.id && voteConfirmedRoundId===pubState.round.id){
       try{
         const pp=rpcRow(await rpc('get_round_missing_players',{p_round_id:pubState.round.id,p_session_token:sessionToken()}))||{};
@@ -772,8 +784,16 @@ async function startProgressPolling(){
 async function stopProgressPolling(){clearInterval(progressTimer);progressTimer=null;await refreshRoundProgress()}
 async function refreshPublic(){
   if(!game)return;
+  if(publicRefreshPromise){publicRefreshQueued=true;return publicRefreshPromise;}
+  publicRefreshPromise=(async()=>{
+    do{publicRefreshQueued=false;await refreshPublicOnce()}while(publicRefreshQueued&&game);
+  })();
+  try{return await publicRefreshPromise}finally{publicRefreshPromise=null}
+}
+async function refreshPublicOnce(){
+  if(!game)return;
   const previousPhase=game.phase;
-  const [gRes,pRes,rRes,rankRes,progRes]=await Promise.all([sb.from('games').select('*').eq('id',game.id).single(),sb.from('players').select('id,name,avatar_emoji,game_id,joined_at').eq('game_id',game.id).order('joined_at'),sb.from('rounds').select('*').eq('game_id',game.id).order('number',{ascending:false}).limit(1),sb.from('public_rankings').select('*').eq('game_id',game.id).order('rank',{ascending:false}),rpc('get_game_song_progress',{p_game_id:game.id})]);
+  const [gRes,pRes,rRes,rankRes,progRes]=await Promise.all([sb.from('games').select('*').eq('id',game.id).single(),sb.from('players').select('id,name,avatar_emoji,game_id,joined_at,is_admin_owner').eq('game_id',game.id).order('joined_at'),sb.from('rounds').select('*').eq('game_id',game.id).order('number',{ascending:false}).limit(1),sb.from('public_rankings').select('*').eq('game_id',game.id).order('rank',{ascending:false}),rpc('get_game_song_progress',{p_game_id:game.id})]);
   if(gRes.error)throw gRes.error;
   game={...game,...gRes.data};
   if(previousPhase==='lobby' && game.phase!=='lobby' && introShownGameId!==game.id){
@@ -847,6 +867,7 @@ function renderPublic(){
 
   $('pRoundArea').classList.remove('hidden');
   $('pProgressText').textContent=gameProgress.total?`${gpct}% concluído`:'0% concluído';
+  $('pProgress').style.width=gpct+'%';
   updateTimeProgress('p',pubState.round);
   setPlayerTimeoutState(false);
 
@@ -899,7 +920,7 @@ async function refreshRoundReactions(redraw=true){
     if(pubState.round?.id!==r.id)return;
     pubState.reactions=data||{counts:{},love_remaining:3,hate_remaining:3,open:r.status==='reveal'};
     lastReactionPollAt=Date.now();
-    if(redraw&&!monitorMode)renderResults(true);
+    if(redraw&&!monitorMode)updateSongReactionPanel();
   }catch(e){console.debug('song reactions',e)}
 }
 function renderSongReactionPanel(r){
@@ -920,7 +941,7 @@ async function submitSongReaction(reaction){
   try{
     await rpc('cast_song_reaction',{p_game_id:game.id,p_round_id:pubState.round.id,p_player_id:player.id,p_session_token:sessionToken(),p_reaction:reaction});
     await refreshRoundReactions(false);
-  }catch(e){alert(e.message||'Não foi possível salvar sua reação.')}finally{reactionSubmitBusy=false;renderResults(true)}
+  }catch(e){alert(e.message||'Não foi possível salvar sua reação.')}finally{reactionSubmitBusy=false;updateSongReactionPanel()}
 }
 function normalizePlayerLabel(v){
   return String(v??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
@@ -940,10 +961,12 @@ function renderResults(reveal=false){
   const max=Math.max(0,...rows.map(x=>x.votes));
   const correctIds=getCorrectPlayerIds(r,rows);
   const songHtml=(r.revealed_title||r.revealed_artist||r.revealed_album_art_url)?'<div class="reveal-answer">'+(r.revealed_album_art_url?'<img class="cover" src="'+esc(r.revealed_album_art_url)+'" onerror="this.style.display=\'none\'">':'')+'<div class="song">'+esc(r.revealed_title||'')+'</div><div class="artist">'+esc(r.revealed_artist||'')+'</div>'+(r.owner_revealed?'<div class="eyebrow" style="margin-top:14px">DONO(S)</div><div class="answer-owner">'+esc(r.revealed_owner||'')+'</div>':'')+'</div>':'';
-  $('pResults').innerHTML='<div class="round-results-hero"><div class="reveal-wrap"><div class="reveal">'+songHtml+'<div class="eyebrow" style="margin-top:22px">'+(r.owner_revealed?'RESPOSTA REVELADA':'RESULTADO DA RODADA')+'</div><div class="tiny" style="margin-top:7px">Distribuição dos palpites</div><div class="bars">'+(rows.map(x=>{const isCorrect=correctIds.has(String(x.id));return '<div class="bar-row'+(isCorrect?' correct-bar':'')+'" data-correct="'+(isCorrect?'true':'false')+'"><div class="bar-name">'+esc(x.avatar||'😀')+' '+esc(x.name)+'</div><div class="bar"><i style="width:'+(max?x.votes/max*100:0)+'%"></i></div><div class="bar-n">'+x.votes+'</div></div>'}).join('')||'<div class="tiny">Ninguém votou.</div>')+'</div></div></div>'+renderSongReactionPanel(r)+'</div>';
-  document.querySelectorAll('[data-song-reaction]').forEach(b=>b.onclick=()=>submitSongReaction(b.dataset.songReaction));
+  $('pResults').innerHTML='<div class="round-results-hero"><div class="reveal-wrap"><div class="reveal">'+songHtml+'<div class="eyebrow" style="margin-top:22px">'+(r.owner_revealed?'RESPOSTA REVELADA':'RESULTADO DA RODADA')+'</div><div class="tiny" style="margin-top:7px">Distribuição dos palpites</div><div class="bars">'+(rows.map(x=>{const isCorrect=correctIds.has(String(x.id));return '<div class="bar-row'+(isCorrect?' correct-bar':'')+'" data-correct="'+(isCorrect?'true':'false')+'"><div class="bar-name">'+esc(x.avatar||'😀')+' '+esc(x.name)+'</div><div class="bar"><i style="width:'+(max?x.votes/max*100:0)+'%"></i></div><div class="bar-n">'+x.votes+'</div></div>'}).join('')||'<div class="tiny">Ninguém votou.</div>')+'</div></div></div><div id="songReactionPanel">'+renderSongReactionPanel(r)+'</div></div>';
+  bindSongReactionButtons();
   if(r.owner_revealed&&correctIds.size&&!revealShown){revealShown=true;const owner=rows.find(x=>correctIds.has(String(x.id)));emojiRain(owner?.avatar||'😀');}
 }
+function bindSongReactionButtons(){document.querySelectorAll('[data-song-reaction]').forEach(b=>b.onclick=()=>submitSongReaction(b.dataset.songReaction))}
+function updateSongReactionPanel(){const node=$('songReactionPanel');if(!node||!pubState.round)return;node.innerHTML=renderSongReactionPanel(pubState.round);bindSongReactionButtons()}
 
 function playStartIntro(){
   const overlay=$('startIntro'), word=$('startIntroWord');
@@ -1042,17 +1065,17 @@ function renderAdmin(){
 function ownerDisplay(song){const names=Array.isArray(song?.owner_player_names)?song.owner_player_names.filter(Boolean):[];return names.length?names.join(' • '):(song?.owner||'sem dono associado')}
 function renderSongPreview(){const s=(adminState.songs||[]).find(x=>x.id===selectedNextSongId||x.id===$('songSelect').value);$('aSongPreview').innerHTML=s?'<div class="song-preview">'+(s.album_art_url?'<img src="'+esc(s.album_art_url)+'">':'')+'<div><b>'+esc(s.title)+'</b><div class="tiny">'+esc(s.artist)+' • donos informados: '+esc(ownerDisplay(s))+'</div></div></div>':''}
 function renderMapping(){
-  const players=adminState.players||[],links=adminState.ownerNameLinks||[];
+  const players=(adminState.players||[]).filter(p=>!p.is_admin_owner),links=adminState.ownerNameLinks||[];
   const html=links.map(link=>{
     const selected=String(link.mapped_player_id||'');
-    const options='<option value="">Não vincular</option>'+players.map(p=>'<option value="'+esc(p.id)+'" '+(selected===String(p.id)?'selected':'')+'>'+esc(p.avatar_emoji||'😀')+' '+esc(p.name)+'</option>').join('');
+    const options='<option value="">Não vincular</option><option value="__admin__" '+(selected==='__admin__'?'selected':'')+'>🎧 Administrador (jogador próprio)</option>'+players.map(p=>'<option value="'+esc(p.id)+'" '+(selected===String(p.id)?'selected':'')+'>'+esc(p.avatar_emoji||'😀')+' '+esc(p.name)+'</option>').join('');
     const state=link.is_auto_match?'Correspondência automática pelo nome':selected?'Vínculo salvo':'Ainda não vinculado';
-    return '<div class="mapping-song" style="display:grid;grid-template-columns:1fr;gap:8px;align-items:center;padding:13px;border-bottom:1px solid var(--line)"><div><b>'+esc(link.sheet_owner_name)+'</b><div class="tiny">'+Number(link.song_count||0)+' música(s) · '+esc(state)+'</div></div><label class="field" style="margin:0"><span class="tiny">JOGADOR DESTA PARTIDA</span><select data-owner-name-link="'+esc(link.sheet_owner_name)+'" '+(!players.length?'disabled':'')+'>'+options+'</select></label></div>';
+    return '<div class="mapping-song" style="display:grid;grid-template-columns:1fr;gap:8px;align-items:center;padding:13px;border-bottom:1px solid var(--line)"><div><b>'+esc(link.sheet_owner_name)+'</b><div class="tiny">'+Number(link.song_count||0)+' música(s) · '+esc(state)+'</div></div><label class="field" style="margin:0"><span class="tiny">JOGADOR DESTA PARTIDA</span><select data-owner-name-link="'+esc(link.sheet_owner_name)+'">'+options+'</select></label></div>';
   }).join('');
   $('mappingGrid').innerHTML=html||'<div class="tiny">Adicione músicas para listar os nomes de donos da planilha.</div>';
 }
 function setupDrag(id,arr,type){const box=$(id);if(!box)return;let dragged=null;box.querySelectorAll('.mapping-item').forEach(el=>{el.ondragstart=()=>{dragged=el;el.classList.add('dragging')};el.ondragend=()=>{el.classList.remove('dragging');dragged=null};el.ondragover=e=>{e.preventDefault();el.classList.add('over')};el.ondragleave=()=>el.classList.remove('over');el.ondrop=e=>{e.preventDefault();el.classList.remove('over');if(!dragged||dragged===el)return;const from=[...box.children].indexOf(dragged),to=[...box.children].indexOf(el);if(from<0||to<0)return;const v=arr.splice(from,1)[0];arr.splice(to,0,v);renderMapping();}})}
-function renderPlayersTable(){const p=adminState.players||[];$('aPlayersTable').innerHTML=p.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Avatar</th><th>Nome</th><th>Entrou</th></tr></thead><tbody>${p.map(x=>`<tr><td style="font-size:22px">${esc(x.avatar_emoji||'😀')}</td><td><b>${esc(x.name)}</b></td><td>${new Date(x.joined_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table></div>`:'<div class="tiny">Nenhum jogador.</div>';renderMapping()}
+function renderPlayersTable(){const p=adminState.players||[];$('aPlayersTable').innerHTML=p.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Avatar</th><th>Nome</th><th>Entrou</th></tr></thead><tbody>${p.map(x=>`<tr><td style="font-size:22px">${esc(x.avatar_emoji||'😀')}</td><td><b>${esc(x.is_admin_owner?'Administrador · dono da partida':x.name)}</b></td><td>${x.is_admin_owner?'—':new Date(x.joined_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table></div>`:'<div class="tiny">Nenhum jogador.</div>';renderMapping()}
 function connectionAge(lastSeen){
   if(!lastSeen)return 'Nenhum sinal recebido ainda';
   const seconds=Math.max(0,Math.floor((Date.now()-new Date(lastSeen).getTime())/1000));
@@ -1287,7 +1310,7 @@ function renderMonitor(){
     return;
   }
   if(!r){
-    stage.innerHTML=`<div class="monitor-panel"><div class="monitor-kicker">LOBBY</div><h1 class="monitor-lobby-title">Aguardando a partida</h1><div class="monitor-lobby-sub">${esc(game?.title||'O derradeiro jogo da música')}</div><div class="monitor-players">${(pubState.players||[]).map(p=>`<span class="monitor-player-pill">${esc(p.avatar_emoji||'😀')} ${esc(p.name)}</span>`).join('')||'<span class="muted">Aguardando jogadores…</span>'}</div></div>`;
+    stage.innerHTML=`<div class="monitor-panel"><div class="monitor-kicker">LOBBY</div><h1 class="monitor-lobby-title">Aguardando a partida</h1><div class="monitor-lobby-sub">${esc(game?.title||'O derradeiro jogo da música')}</div><div class="monitor-players">${(pubState.players||[]).filter(p=>!p.is_admin_owner).map(p=>`<span class="monitor-player-pill">${esc(p.avatar_emoji||'😀')} ${esc(p.name)}</span>`).join('')||'<span class="muted">Aguardando jogadores…</span>'}</div></div>`;
     return;
   }
   if(r.status==='voting'){
@@ -1296,9 +1319,9 @@ function renderMonitor(){
     stage.innerHTML=`<div class="monitor-panel monitor-voting">
       <div class="monitor-kicker">VOTAÇÃO AO VIVO</div>
       <div class="monitor-round-label">RODADA ${r.number} DE ${total||'—'}</div>
-      <div class="monitor-timer">${sec}<small>SEGUNDOS</small></div>
-      <div class="monitor-timebar"><i style="width:${pct}%"></i></div>
-      <div class="monitor-progress-meta"><span>Tempo restante</span><span>${gpct}% da partida concluída</span></div>
+      <div class="monitor-timer" id="monitorTimer">${sec}<small>SEGUNDOS</small></div>
+      <div class="monitor-timebar"><i id="monitorTimebarFill" style="width:${pct}%"></i></div>
+      <div class="monitor-progress-meta"><span>Tempo restante</span><span id="monitorPlayedProgress">${gpct}% da partida concluída</span></div>
     </div>`;
     return;
   }
@@ -1332,7 +1355,7 @@ async function enterMonitor(){
     lastPublicRoundId=null;voteConfirmedRoundId=null;localVote=null;
     pubState={players:[],round:null,rankings:[],roundResults:[]};
     setMonitorMode(true);updateUrl();$('monitorModal').classList.remove('show');showScreen('monitorScreen');
-    await subscribe();await refreshPublic();
+    await subscribe();await refreshPublic();startTicker();
   }catch(e){$('monitorMsg').textContent=e.message||'Erro ao abrir o monitor.'}
 }
 
@@ -1370,7 +1393,7 @@ function scheduleAutomaticTransitions(){
 function startTicker(){
   clearInterval(ticker);
   ticker=setInterval(()=>{
-    if(monitorMode){if(pubState.round?.status==='voting')renderMonitor();return;}
+    if(monitorMode){if(pubState.round?.status==='voting')updateMonitorTicker();return;}
     if(player&&pubState.round?.status==='reveal'&&!reactionPollBusy&&Date.now()-lastReactionPollAt>3500){reactionPollBusy=true;refreshRoundReactions().finally(()=>{reactionPollBusy=false})}
     if(pubState.round?.status==='voting'){
       const r=pubState.round;const sec=roundTimeRemaining(r);timerUI('pTimer',sec);updateTimeProgress('p',r);
@@ -1378,9 +1401,17 @@ function startTicker(){
       const hasVoted=voteConfirmedRoundId===r.id;const expired=sec===0&&!hasVoted;setPlayerTimeoutState(expired);
       if(expired){$('pVote').classList.add('hidden');$('pWait').classList.add('hidden');$('pResults').classList.add('hidden');}
     }
-  },250)
+  },1000)
 }
-async function createOrEnterAdmin(){try{if(!sb && !(await connect()))return;const mode=$('adminMode').value,pass=$('adminPassword').value; if(pass.length<6)return alert('Use uma senha de pelo menos 6 caracteres.');let g;if(mode==='create'){const data=await rpc('create_game',{p_title:$('adminTitle').value.trim()||'O Derradeiro Jogo da Música — edição anual',p_password:pass});if(!data?.[0]?.game_id||!data?.[0]?.game_code)throw new Error('A nova sala foi criada, mas o Supabase não retornou seus dados.');if(channel){await sb.removeChannel(channel);channel=null}clearInterval(progressTimer);progressTimer=null;selectedNextSongId=null;mappingPlayers=[];mappingOwners=[];lastPublicRoundId=null;voteConfirmedRoundId=null;finalRainSeenRanks=new Set();pubState={players:[],round:null,rankings:[],roundResults:[]};adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,mappingAudit:null,connections:[]};game={id:data[0].game_id,code:data[0].game_code};adminPassword=pass}else{const code=$('adminCode').value.trim().toUpperCase();const q=await rpc('get_game_by_code',{p_code:code});if(!q?.length)return alert('Sala não encontrada.');game={id:q[0].game_id,code:q[0].game_code};if(!(await rpc('verify_admin',{p_game_id:game.id,p_password:pass})))return alert('Senha administrativa inválida.');adminPassword=pass} adminMode=true;setSessionMode('admin');updateUrl();$('adminModal').classList.remove('show');showScreen('adminScreen');await subscribe();await refreshPublic();await refreshAdmin();startAdminConnectionsPolling()}catch(e){$('adminMsg').textContent=e.message||'Erro administrativo.'}}
+function updateMonitorTicker(){
+  const r=pubState.round;if(!r||r.status!=='voting')return;
+  const timer=$('monitorTimer'),fill=$('monitorTimebarFill'),progress=$('monitorPlayedProgress');
+  if(!timer||!fill||!progress)return;
+  timer.innerHTML=`${roundTimeRemaining(r)}<small>SEGUNDOS</small>`;
+  fill.style.width=roundTimePercent(r)+'%';
+  progress.textContent=`${gameProgressPercent()}% da partida concluída`;
+}
+async function createOrEnterAdmin(){try{if(!sb && !(await connect()))return;const mode=$('adminMode').value,pass=$('adminPassword').value; if(pass.length<6)return alert('Use uma senha de pelo menos 6 caracteres.');let g;if(mode==='create'){const data=await rpc('create_game',{p_title:$('adminTitle').value.trim()||'O Derradeiro Jogo da Música — edição anual',p_password:pass});if(!data?.[0]?.game_id||!data?.[0]?.game_code)throw new Error('A nova sala foi criada, mas o Supabase não retornou seus dados.');if(channel){await sb.removeChannel(channel);channel=null}clearInterval(progressTimer);progressTimer=null;selectedNextSongId=null;mappingPlayers=[];mappingOwners=[];lastPublicRoundId=null;voteConfirmedRoundId=null;finalRainSeenRanks=new Set();pubState={players:[],round:null,rankings:[],roundResults:[]};adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,mappingAudit:null,connections:[]};game={id:data[0].game_id,code:data[0].game_code};adminPassword=pass}else{const code=$('adminCode').value.trim().toUpperCase();const q=await rpc('get_game_by_code',{p_code:code});if(!q?.length)return alert('Sala não encontrada.');game={id:q[0].game_id,code:q[0].game_code};if(!(await rpc('verify_admin',{p_game_id:game.id,p_password:pass})))return alert('Senha administrativa inválida.');adminPassword=pass} adminMode=true;setSessionMode('admin');updateUrl();$('adminModal').classList.remove('show');showScreen('adminScreen');await subscribe();await refreshPublic();await refreshAdmin();document.querySelector(`[data-tab="${adminState.game?.phase==="lobby"?"songs":"control"}"]`)?.click();startAdminConnectionsPolling()}catch(e){$('adminMsg').textContent=e.message||'Erro administrativo.'}}
 async function startRound(){
   if(adminBusy)return;
   adminBusy=true;renderAdmin();
