@@ -734,6 +734,7 @@ async function connect(){
   }
 }
 async function rpc(name,args){if(!sb) throw Error('Supabase não configurado.'); const {data,error}=await sb.rpc(name,args); if(error) throw error; return data}
+function setHtmlIfChanged(target,html){const node=typeof target==='string'?$(target):target;if(!node)return;if(node.dataset.renderHtml===html)return;node.dataset.renderHtml=html;node.innerHTML=html}
 function roomFromUrl(){return (new URLSearchParams(location.search).get('room')||'').toUpperCase()}
 function updateUrl(){
   if(!game?.code)return;
@@ -742,10 +743,10 @@ function updateUrl(){
 }
 function renderLobbyPlayers(){
   const arr=(pubState.players||[]).filter(p=>!p.is_admin_owner);
-  $('pLobbyPlayers').innerHTML=arr.length?arr.map(p=>`<span class="pill">${esc(p.avatar_emoji||'😀')} ${esc(p.name)}</span>`).join(''):'<span class="tiny">Ninguém entrou ainda.</span>';
+  setHtmlIfChanged('pLobbyPlayers',arr.length?arr.map(p=>`<span class="pill">${esc(p.avatar_emoji||'😀')} ${esc(p.name)}</span>`).join(''):'<span class="tiny">Ninguém entrou ainda.</span>');
   if($('pLobbyCount')){
-    if(pubState.round?.status==='voting') $('pLobbyCount').textContent=`${publicProgress.answered} de ${publicProgress.total} responderam`;
-    else $('pLobbyCount').textContent=`${arr.length} jogador${arr.length===1?'':'es'}`;
+    const countText=pubState.round?.status==='voting'?`${publicProgress.answered} de ${publicProgress.total} responderam`:`${arr.length} jogador${arr.length===1?'':'es'}`;
+    if($('pLobbyCount').textContent!==countText)$('pLobbyCount').textContent=countText;
   }
 }
 function renderVotePlayers(){
@@ -781,9 +782,9 @@ async function refreshRoundProgress(){
     publicProgress={answered:0,total:(pubState.players||[]).filter(p=>!p.is_admin_owner).length,missing_players:[]};
     updateCountdownVisibility();
     renderLobbyPlayers();
-    if($('aMissing')) $('aMissing').innerHTML='';
+    if($('aMissing')) setHtmlIfChanged('aMissing','');
     if($('pWaitProgress')) $('pWaitProgress').textContent='';
-    if($('pWaitMissing')) $('pWaitMissing').innerHTML='';
+    if($('pWaitMissing')) setHtmlIfChanged('pWaitMissing','');
     return;
   }
   try{
@@ -803,16 +804,18 @@ async function refreshRoundProgress(){
     if($('pWaitProgress')) $('pWaitProgress').textContent=`${responded} de ${publicProgress.total} jogadores já responderam`;
     if($('pWaitMissing')){
       const missing=publicProgress.missing_players||[];
-      $('pWaitMissing').innerHTML=missing.length
+      const missingMarkup=missing.length
         ? missing.map(x=>`<span>${esc(typeof x==='string'?x:(x.name||''))}</span>`).join('')
-        : (allPlayersAnswered()?'<span>Todos responderam. Aguardando a próxima etapa do administrador.</span>'
-          : (localVote!==null && publicProgress.total>0 && responded<publicProgress.total
-            ? '<span>Aguardando atualização…</span>' : ''));
+        : allPlayersAnswered()
+          ? '<span>Todos responderam. Aguardando a próxima etapa do administrador.</span>'
+          : localVote!==null && publicProgress.total>0 && responded<publicProgress.total
+            ? '<span>Aguardando atualização…</span>' : '';
+      setHtmlIfChanged('pWaitMissing',missingMarkup);
     }
     if(adminMode){
       const ap=rpcRow(await rpc('admin_round_progress',{p_game_id:game.id,p_password:adminPassword,p_round_id:pubState.round.id}))||{};
       const missing=Array.isArray(ap.missing_players)?ap.missing_players:[];
-      $('aMissing').innerHTML=missing.length?`<div><b>${missing.length}</b> ainda não responderam:</div><div class="missing-list">${missing.map(x=>`<span>${esc(typeof x==='string'?x:(x.name||''))}</span>`).join('')}</div>`:(allPlayersAnswered()?'<div class="success">Todos responderam — você já pode revelar a música.</div>':'<div class="tiny">Aguardando os votos dos jogadores.</div>');
+      setHtmlIfChanged('aMissing',missing.length?`<div><b>${missing.length}</b> ainda não responderam:</div><div class="missing-list">${missing.map(x=>`<span>${esc(typeof x==='string'?x:(x.name||''))}</span>`).join('')}</div>`:(allPlayersAnswered()?'<div class="success">Todos responderam — você já pode revelar a música.</div>':'<div class="tiny">Aguardando os votos dos jogadores.</div>'));
     }
   }catch(e){ console.debug('round progress',e); }
 }
@@ -932,9 +935,9 @@ function renderPublic(){
     const answered=Math.min(publicProgress.answered,publicProgress.total);
     $('pWaitProgress').textContent=`${answered} de ${publicProgress.total} jogadores já responderam`;
     const missing=publicProgress.missing_players||[];
-    $('pWaitMissing').innerHTML=missing.length
+    setHtmlIfChanged('pWaitMissing',missing.length
       ? missing.map(x=>`<span>${esc(typeof x==='string'?x:(x.name||''))}</span>`).join('')
-      : '<span>Todos responderam. Aguardando a próxima etapa do administrador.</span>';
+      : '<span>Todos responderam. Aguardando a próxima etapa do administrador.</span>');
   }
 
   $('pResults').classList.toggle('hidden',!['results','reveal','done'].includes(r.status));
@@ -1481,7 +1484,7 @@ function monitorMissingPlayersMarkup(){
   const missing=publicProgress.missing_players||[];
   return `<div class="monitor-missing-votes"><div class="monitor-kicker">AINDA NÃO VOTARAM · ${missing.length}</div><div class="monitor-missing-list">${missing.length?missing.map(p=>`<span class="monitor-missing-player"><i>${esc(p.avatar_emoji||'😀')}</i>${esc(p.name||'')}</span>`).join(''):'<span class="monitor-all-voted">Todo mundo já votou.</span>'}</div></div>`;
 }
-function updateMonitorMissingPlayers(){const node=$('monitorMissingPlayers');if(node)node.innerHTML=monitorMissingPlayersMarkup()}
+function updateMonitorMissingPlayers(){const node=$('monitorMissingPlayers');if(node)setHtmlIfChanged(node,monitorMissingPlayersMarkup())}
 async function createOrEnterAdmin(){try{if(!sb && !(await connect()))return;const mode=$('adminMode').value,pass=$('adminPassword').value; if(pass.length<6)return alert('Use uma senha de pelo menos 6 caracteres.');let g;if(mode==='create'){const data=await rpc('create_game',{p_title:$('adminTitle').value.trim()||'O Derradeiro Jogo da Música — edição anual',p_password:pass});if(!data?.[0]?.game_id||!data?.[0]?.game_code)throw new Error('A nova sala foi criada, mas o Supabase não retornou seus dados.');if(channel){await sb.removeChannel(channel);channel=null}clearInterval(progressTimer);progressTimer=null;selectedNextSongId=null;mappingPlayers=[];mappingOwners=[];lastPublicRoundId=null;voteConfirmedRoundId=null;finalRainSeenRanks=new Set();pubState={players:[],round:null,rankings:[],roundResults:[]};adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,mappingAudit:null,connections:[]};game={id:data[0].game_id,code:data[0].game_code};adminPassword=pass}else{const code=$('adminCode').value.trim().toUpperCase();const q=await rpc('get_game_by_code',{p_code:code});if(!q?.length)return alert('Sala não encontrada.');game={id:q[0].game_id,code:q[0].game_code};if(!(await rpc('verify_admin',{p_game_id:game.id,p_password:pass})))return alert('Senha administrativa inválida.');adminPassword=pass} adminMode=true;setSessionMode('admin');updateUrl();$('adminModal').classList.remove('show');showScreen('adminScreen');await subscribe();await refreshPublic();await refreshAdmin();document.querySelector(`[data-tab="${adminState.game?.phase==="lobby"?"songs":"control"}"]`)?.click();startAdminConnectionsPolling()}catch(e){$('adminMsg').textContent=e.message||'Erro administrativo.'}}
 async function startRound(){
   if(adminBusy)return;
