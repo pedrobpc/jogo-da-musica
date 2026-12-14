@@ -589,6 +589,14 @@ html,body{background:var(--bg);color:var(--text)}
   .monitor-game-progress-label{font-size:18px;margin-bottom:10px}
   .monitor-game-progress-track{height:12px}
 }
+.song-feedback{margin:0 0 6px 35px;color:#b7dfe3;font-size:11px}
+.song-feedback summary{width:max-content;max-width:100%;cursor:pointer;color:#68ceda;font-weight:750}
+.song-feedback-list{margin-top:7px;padding:7px 9px;border:1px solid rgba(86,198,214,.12);border-radius:10px;background:rgba(3,18,22,.42)}
+.song-feedback-player{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.055);color:#a7c0c4}
+.song-feedback-player:last-child{border-bottom:0}
+.song-feedback-player b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e1f3f4}
+@media(max-width:560px){.song-feedback{margin-left:30px}.song-feedback-player{grid-template-columns:1fr auto;gap:4px 8px}.song-feedback-player b{grid-column:1/-1}}
+@media(min-width:2000px){.song-feedback{margin-left:66px;font-size:clamp(16px,.9vw,24px)}.song-feedback summary{font-size:inherit}.song-feedback-list{padding:12px 16px}.song-feedback-player{padding:9px 0;gap:18px}}
 </style>
 <header class="topbar">
   <div class="brand"><img class="logo-img" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%0A%20%20%3Ctitle%20id%3D%22title%22%3ELogo%20equalizador%20do%20jogo%3C%2Ftitle%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bars%22%20x1%3D%2212%22%20y1%3D%2210%22%20x2%3D%2253%22%20y2%3D%2252%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%239cecf1%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2356c6d6%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22glow%22%20x%3D%22-50%25%22%20y%3D%22-40%25%22%20width%3D%22200%25%22%20height%3D%22180%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%222.1%22%20result%3D%22blur%22%2F%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22blur%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%23061d23%22%2F%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23bars%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23glow%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M15%2029v8%22%2F%3E%3Cpath%20d%3D%22M23.5%2019v26%22%2F%3E%3Cpath%20d%3D%22M32%2011v42%22%2F%3E%3Cpath%20d%3D%22M40.5%2022v20%22%2F%3E%3Cpath%20d%3D%22M49%2028v9%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="Logo equalizador do jogo"/><div>o derradeiro jogo da música<small>multiplayer • edição <span id="editionYear"></span></small></div></div>
@@ -737,7 +745,7 @@ let lastPublicRoundId=null, voteConfirmedRoundId=null, publicProgress={answered:
 let monitorRoundPeople=[], monitorTomatoRoundId=null, monitorRankRevealSeen=new Set();
 let introShownGameId=null, adminBusy=false;
 let mappingPlayers=[], mappingOwners=[], selectedNextSongId=null, csvImportActive=false;
-let pubState={players:[],round:null,rankings:[],roundResults:[],reactions:null,reactionSummary:null,songReactionRankings:[],extraRankings:null}, adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,songReactionRankings:[]};
+let pubState={players:[],round:null,rankings:[],roundResults:[],reactions:null,reactionSummary:null,songReactionRankings:[],songFeedback:[],extraRankings:null}, adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,songReactionRankings:[]};
 let finalRainSeenRanks=new Set();
 const $=id=>document.getElementById(id);
 function rpcRow(data){ return Array.isArray(data) ? (data[0]||null) : (data||null); }
@@ -934,6 +942,7 @@ async function refreshPublicOnce(){
     pubState.reactions=null;
     pubState.reactionSummary=null;
     pubState.songReactionRankings=[];
+    pubState.songFeedback=[];
     pubState.extraRankings=null;
     ratingDraft=null;
     if(newRound?.id){
@@ -953,8 +962,9 @@ async function refreshPublicOnce(){
   }else pubState.reactionSummary=null;
   if(game.song_rankings_revealed){
     try{pubState.songReactionRankings=await rpc('get_song_reaction_rankings',{p_game_id:game.id})||[]}catch(e){console.debug('song reaction rankings',e);pubState.songReactionRankings=[];}
+    try{pubState.songFeedback=await rpc('get_game_song_feedback',{p_game_id:game.id})||[]}catch(e){console.debug('song feedback',e);pubState.songFeedback=[];}
     try{pubState.extraRankings=rpcRow(await rpc('get_game_extra_rankings',{p_game_id:game.id}))||null}catch(e){console.debug('extra rankings',e);pubState.extraRankings=null}
-  }else{pubState.songReactionRankings=[];pubState.extraRankings=null}
+  }else{pubState.songReactionRankings=[];pubState.songFeedback=[];pubState.extraRankings=null}
   if(pubState.round && ['results','reveal','done'].includes(pubState.round.status)){const rr=await sb.from('round_results').select('choice_player_id,player_name,vote_count').eq('round_id',pubState.round.id).order('vote_count',{ascending:false});if(rr.error)throw rr.error;pubState.roundResults=rr.data||[]}else pubState.roundResults=[];
   if(monitorMode && pubState.round?.owner_revealed){
     try{
@@ -1149,9 +1159,15 @@ function playStartIntro(){
   });
 }
 
+function songFeedbackMarkup(songId){
+  const record=(pubState.songFeedback||[]).find(x=>String(x.song_id)===String(songId));
+  if(!record)return '';
+  const players=Array.isArray(record.players)?record.players:[];
+  return `<details class="song-feedback"><summary>Como cada jogador reagiu · ${players.length}</summary><div class="song-feedback-list">${players.length?players.map(p=>`<div class="song-feedback-player"><b>${esc(p.avatar_emoji||'😀')} ${esc(p.name||'')}</b><span>${p.rating==null?'Sem nota':`${Number(p.rating).toFixed(1).replace('.',',')} ★`}</span><span>${p.reaction==='love'?'💛 Amei':p.reaction==='hate'?'💩 Odiei':p.reaction==='like'?'👍 Gostei':p.reaction==='dislike'?'👎 Não gostei':'Sem emoji'}</span></div>`).join(''):'<div class="tiny">Nenhum jogador participou.</div>'}</div></details>`;
+}
 function reactionRankingsMarkup(rows){
   const defs=[{id:'rating_best',emoji:'⭐',title:'5 MELHORES NOTAS',rating:true},{id:'rating_worst',emoji:'☆',title:'5 PIORES NOTAS',rating:true},{id:'love',emoji:'💛',title:'MAIS AMADAS'},{id:'hate',emoji:'💩',title:'MAIS ODIADAS'}];
-  return `<div class="reaction-ranking"><div class="eyebrow">A ESCOLHA DA TURMA</div><div class="reaction-ranking-title">Músicas mais amadas, odiadas e avaliadas</div><div class="reaction-ranking-grid">${defs.map(def=>{const items=(rows||[]).filter(x=>x.reaction===def.id).sort((a,b)=>Number(a.ranking_position)-Number(b.ranking_position)||a.title.localeCompare(b.title,'pt-BR'));return `<section class="reaction-ranking-card"><h3><span>${def.emoji}</span>${def.title}</h3>${items.length?items.map(x=>`<div class="reaction-ranking-row"><div class="reaction-ranking-place">${x.ranking_position}º</div><div class="reaction-ranking-song"><b>${esc(x.title)}</b><small>${esc(x.artist||'')}</small><small class="reaction-owner">${esc(x.owner_player_names||'Dono não identificado')}</small></div><div class="reaction-ranking-count">${def.rating?`${Number(x.average_rating).toFixed(2).replace('.',',')} ★ · ${Number(x.reaction_count)} notas`:`${Number(x.reaction_count)} × ${def.emoji}`}</div></div>`).join(''):'<div class="reaction-ranking-empty">Sem avaliações nesta categoria.</div>'}</section>`}).join('')}</div></div>`;
+  return `<div class="reaction-ranking"><div class="eyebrow">A ESCOLHA DA TURMA</div><div class="reaction-ranking-title">Músicas mais amadas, odiadas e avaliadas</div><div class="reaction-ranking-grid">${defs.map(def=>{const items=(rows||[]).filter(x=>x.reaction===def.id).sort((a,b)=>Number(a.ranking_position)-Number(b.ranking_position)||a.title.localeCompare(b.title,'pt-BR'));return `<section class="reaction-ranking-card"><h3><span>${def.emoji}</span>${def.title}</h3>${items.length?items.map(x=>`<div class="reaction-ranking-entry"><div class="reaction-ranking-row"><div class="reaction-ranking-place">${x.ranking_position}º</div><div class="reaction-ranking-song"><b>${esc(x.title)}</b><small>${esc(x.artist||'')}</small><small class="reaction-owner">${esc(x.owner_player_names||'Dono não identificado')}</small></div><div class="reaction-ranking-count">${def.rating?`${Number(x.average_rating).toFixed(2).replace('.',',')} ★ · ${Number(x.reaction_count)} notas`:`${Number(x.reaction_count)} × ${def.emoji}`}</div></div>${songFeedbackMarkup(x.song_id)}</div>`).join(''):'<div class="reaction-ranking-empty">Sem avaliações nesta categoria.</div>'}</section>`}).join('')}</div></div>`;
 }
 function extraRankingsMarkup(extra){
   if(!extra)return '';
@@ -1171,7 +1187,10 @@ function participantRanksMarkup(items,avatarMap={}){
   return groups.map(g=>`<div class="rank-card final-rank-group"><div class="rank-pos">${esc(g.rank)}º</div><div class="final-rank-players">${g.players.map(x=>`<div class="final-rank-player">${esc(avatarMap[x.player_id]||x.avatar_emoji||'😀')} ${esc(x.player_name||x.name||'')}</div>`).join('')}</div><div class="rank-score">${Number(g.score||0)}<small>acertos</small></div></div>`).join('');
 }
 function renderFinal(){
+  const viewKey=JSON.stringify([game?.id,game?.phase,game?.song_rankings_revealed,pubState.rankings,pubState.players?.map(p=>[p.id,p.name,p.avatar_emoji]),pubState.songReactionRankings,pubState.songFeedback,pubState.extraRankings]);
   $('pFinal').classList.remove('hidden');
+  if($('pFinal').dataset.renderKey===viewKey)return;
+  $('pFinal').dataset.renderKey=viewKey;
   if(game?.song_rankings_revealed){
     $('pFinal').innerHTML=`<div class="card"><div class="eyebrow">ANTES DO PÓDIO</div><div class="section-title">Avaliações da turma</div><p class="muted">As estrelas são independentes dos emojis extremos 💛 e 💩.</p>${reactionRankingsMarkup(pubState.songReactionRankings||[])}${extraRankingsMarkup(pubState.extraRankings)}</div>`;
     return;
@@ -1473,7 +1492,7 @@ function renderMonitor(){
   const stage=$('monitorStage');if(!stage)return;
   updateMonitorGameProgress();
   const r=pubState.round;
-  const viewKey=JSON.stringify([game?.phase,r?.id,r?.status,r?.owner_revealed,r?.revealed_title,r?.revealed_artist,r?.revealed_owner,pubState.players?.map(p=>[p.id,p.name,p.avatar_emoji,p.is_admin_owner]),pubState.roundResults?.map(x=>[x.choice_player_id,x.vote_count]),pubState.rankings?.map(x=>[x.player_id,x.rank,x.score]),pubState.reactionSummary,pubState.songReactionRankings,pubState.extraRankings]);
+  const viewKey=JSON.stringify([game?.phase,r?.id,r?.status,r?.owner_revealed,r?.revealed_title,r?.revealed_artist,r?.revealed_owner,pubState.players?.map(p=>[p.id,p.name,p.avatar_emoji,p.is_admin_owner]),pubState.roundResults?.map(x=>[x.choice_player_id,x.vote_count]),pubState.rankings?.map(x=>[x.player_id,x.rank,x.score]),pubState.reactionSummary,pubState.songReactionRankings,pubState.songFeedback,pubState.extraRankings]);
   if(stage.dataset.renderKey===viewKey){updateCountdownVisibility();return;}
   stage.dataset.renderKey=viewKey;
   $('monitorRoomCode').textContent=monitorRoomCode();
