@@ -513,6 +513,82 @@ html,body{background:var(--bg);color:var(--text)}
 .bar i{animation:none!important;transition:none!important;will-change:auto!important}
 #aTimer.timer.critical,#pTimer.timer.critical{animation:none!important}
 .monitor-timer,.timer{font-variant-numeric:tabular-nums}
+.monitor-game-progress{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(1250px,90vw);z-index:28;padding:10px 14px;border:1px solid rgba(86,198,214,.17);border-radius:14px;background:rgba(4,19,24,.9);backdrop-filter:blur(10px);box-shadow:0 12px 36px rgba(0,0,0,.24)}
+.monitor-game-progress-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;color:#b6d1d5;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.monitor-game-progress-label b{color:#72d9e4;font-variant-numeric:tabular-nums}
+.monitor-game-progress-track{height:6px;overflow:hidden;border-radius:999px;background:#143c45}
+.monitor-game-progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#218aa9,#56c6d6,#9cecf1);transition:width .25s ease}
+@media(max-width:700px){.monitor-game-progress{bottom:9px;width:calc(100% - 24px);padding:8px 10px}}
+.star-rating-card{margin-top:14px;padding:16px;border:1px solid rgba(86,198,214,.2);border-radius:16px;background:rgba(4,19,24,.56)}
+.star-rating-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.star-rating-head b{font-size:18px;color:#e5fbfc}
+.star-rating-track{position:relative;width:min(390px,72vw);height:50px;touch-action:none;user-select:none;cursor:ew-resize;display:flex;align-items:center;font-size:40px;letter-spacing:5px;line-height:1}
+.star-rating-back{color:#25464c;white-space:nowrap}
+.star-rating-fill{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:#f7c95b;pointer-events:none}
+.star-rating-thumb{position:absolute;top:4px;bottom:4px;width:4px;border-radius:4px;background:#f7c95b;box-shadow:0 0 15px rgba(247,201,91,.56);pointer-events:none;transform:translateX(-50%)}
+.star-rating-track[aria-disabled="true"]{cursor:default;opacity:.86}
+.live-song-card{margin:14px 0 0;padding:16px;border:1px solid rgba(86,198,214,.2);border-radius:16px;background:linear-gradient(145deg,rgba(86,198,214,.06),rgba(255,255,255,.02))}
+.live-song-title{font-size:clamp(20px,4vw,30px);font-weight:950;letter-spacing:-.04em;color:#ecfbfc}
+.live-song-artist{font-size:15px;color:#a9c7cc;margin-top:3px}
+.live-reaction-summary{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 0}
+.live-reaction-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(86,198,214,.2);border-radius:999px;background:rgba(86,198,214,.07);color:#def7f9;font-size:14px;font-weight:850}
+.live-reaction-chip i{font-style:normal;font-size:20px}
+.live-reaction-chip small{color:#88afb5;font-size:11px;font-weight:700}
+.monitor-voting-song{width:min(1250px,94%);margin:10px auto 0;text-align:center}
+@media(min-width:2000px){
+  .monitor-stage{padding:clamp(42px,3vw,100px)}
+  .monitor-panel{width:min(3000px,94vw)}
+  .monitor-kicker{font-size:clamp(22px,1vw,34px);margin-bottom:18px}
+  .monitor-round-label{font-size:clamp(42px,3vw,88px)}
+  .monitor-timer{font-size:clamp(250px,18vw,600px)}
+  .monitor-timer small{font-size:clamp(24px,1.5vw,48px)}
+  .monitor-timebar{height:26px;width:min(2600px,90%)}
+  .monitor-progress-meta{font-size:clamp(18px,1vw,28px);width:min(2600px,90%)}
+  .monitor-missing-votes{width:min(2600px,90%);margin-top:34px}
+  .monitor-missing-votes .monitor-kicker{font-size:22px}
+  .monitor-missing-player{padding:12px 18px;font-size:clamp(20px,1.2vw,32px);gap:12px}
+  .monitor-missing-player i{font-size:30px}
+  .monitor-all-voted{font-size:22px}
+  .monitor-song-art{width:min(40vw,660px)}
+  .monitor-reveal-grid{grid-template-columns:minmax(500px,660px) minmax(0,1fr);gap:clamp(50px,4vw,130px)}
+  .monitor-song-title{font-size:clamp(76px,5.4vw,150px)}
+  .monitor-song-artist{font-size:clamp(34px,2.4vw,70px)}
+  .monitor-owner{font-size:clamp(48px,3.4vw,94px)}
+  .monitor-bars{gap:18px;margin-top:42px}
+  .monitor-bars .bar-row{grid-template-columns:minmax(340px,560px) minmax(600px,1fr) 70px;gap:22px}
+  .monitor-bars .bar{height:38px}
+  .monitor-bars .bar-name{font-size:clamp(24px,1.3vw,38px)}
+  .monitor-bars .bar-n{font-size:26px}
+  .monitor-people-grid{gap:34px;margin-top:34px}
+  .monitor-people-card{padding:32px}
+  .monitor-guess-heading{font-size:22px}
+  .monitor-person{font-size:clamp(24px,1.3vw,38px);padding:14px 20px}
+  .monitor-person>span:first-child{font-size:32px}
+  .monitor-final-title{font-size:clamp(80px,5.4vw,150px)}
+  .monitor-voting-song{width:min(2600px,90%);margin:20px auto}
+  .monitor-rank-list{max-width:2600px;gap:20px}
+  .monitor-rank{grid-template-columns:112px 1fr auto;padding:28px 34px;gap:20px}
+  .monitor-rank-pos{font-size:52px}
+  .monitor-rank-name{font-size:clamp(28px,1.7vw,48px)}
+  .monitor-rank-score{font-size:clamp(32px,1.8vw,52px)}
+  .monitor-rank-score small{font-size:16px}
+  .monitor-lobby-title,.monitor-finished{font-size:clamp(86px,6vw,170px)}
+  .monitor-lobby-sub,.monitor-finished-sub{font-size:clamp(28px,2vw,52px)}
+  .monitor-player-pill{font-size:clamp(26px,1.6vw,42px);padding:16px 24px}
+  .reaction-ranking-title{font-size:clamp(34px,2.4vw,64px)}
+  .reaction-ranking-grid{gap:22px}
+  .reaction-ranking-card{padding:26px;border-radius:24px}
+  .reaction-ranking-card h3{font-size:clamp(23px,1.5vw,40px);margin-bottom:18px}
+  .reaction-ranking-row{grid-template-columns:50px minmax(0,1fr) auto;gap:16px;padding:14px 0}
+  .reaction-ranking-place{font-size:24px}
+  .reaction-ranking-song b{font-size:clamp(20px,1.2vw,32px)}
+  .reaction-ranking-song small{font-size:clamp(16px,.9vw,24px)}
+  .reaction-ranking-count{font-size:clamp(18px,1.1vw,30px)}
+  .reaction-ranking-empty{font-size:20px}
+  .monitor-game-progress{bottom:24px;width:min(2600px,88vw);padding:18px 24px;border-radius:20px}
+  .monitor-game-progress-label{font-size:18px;margin-bottom:10px}
+  .monitor-game-progress-track{height:12px}
+}
 </style>
 <header class="topbar">
   <div class="brand"><img class="logo-img" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%0A%20%20%3Ctitle%20id%3D%22title%22%3ELogo%20equalizador%20do%20jogo%3C%2Ftitle%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bars%22%20x1%3D%2212%22%20y1%3D%2210%22%20x2%3D%2253%22%20y2%3D%2252%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%239cecf1%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2356c6d6%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22glow%22%20x%3D%22-50%25%22%20y%3D%22-40%25%22%20width%3D%22200%25%22%20height%3D%22180%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%222.1%22%20result%3D%22blur%22%2F%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22blur%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%23061d23%22%2F%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23bars%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23glow%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M15%2029v8%22%2F%3E%3Cpath%20d%3D%22M23.5%2019v26%22%2F%3E%3Cpath%20d%3D%22M32%2011v42%22%2F%3E%3Cpath%20d%3D%22M40.5%2022v20%22%2F%3E%3Cpath%20d%3D%22M49%2028v9%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="Logo equalizador do jogo"/><div>o derradeiro jogo da música<small>multiplayer • edição <span id="editionYear"></span></small></div></div>
@@ -563,7 +639,7 @@ html,body{background:var(--bg);color:var(--text)}
   <div id="pRoundArea">
     <div class="status"><div><div class="eyebrow" id="pEyebrow">SALA</div><div class="section-title" id="pRoundTitle">Conectando…</div><div class="tiny" id="pMsg"></div></div><div class="player-countdown"><div class="timer" id="pTimer">—<small>AGUARDE</small></div><div class="time-progress"><div id="pTimeProgress"></div></div><div class="progress-label"><span>TEMPO RESTANTE</span><span id="pTimeText">—</span></div></div></div>
     <div class="progress-label"><span>PROGRESSO DA PARTIDA</span><span id="pProgressText">0% concluído</span></div><div class="progress"><div id="pProgress"></div></div><div class="spacer"></div>
-    <div id="pVote" class="card hidden"><div class="eyebrow">QUEM É UM DOS DONOS?</div><div class="section-title" style="font-size:29px">Escolha uma pessoa</div><p class="muted">Você não verá o título, o artista ou a resposta.</p><div id="pVotePlayers" class="player-list"></div><div class="actions" style="justify-content:space-between;margin-top:17px"><div class="tiny" id="pVoteState">Nenhum voto</div><button class="btn secondary" id="pConfirm" disabled>Confirmar voto</button></div></div>
+    <div id="pVote" class="card hidden"><div class="eyebrow">QUEM É UM DOS DONOS?</div><div class="section-title" style="font-size:29px">Escolha uma pessoa</div><p class="muted" id="pVoteHint">Você não verá o título, o artista ou a resposta.</p><div id="pVotePlayers" class="player-list"></div><div class="actions" style="justify-content:space-between;margin-top:17px"><div class="tiny" id="pVoteState">Nenhum voto</div><button class="btn secondary" id="pConfirm" disabled>Confirmar voto</button></div></div>
     <div id="pWait" class="card hidden" style="text-align:center;padding:38px 18px">
   <div class="eyebrow">VOTO REGISTRADO</div>
   <div class="big-number pulse" style="font-size:72px">✓</div>
@@ -572,6 +648,7 @@ html,body{background:var(--bg);color:var(--text)}
   <div class="tiny" id="pWaitProgress" style="margin-top:12px"></div>
   <div id="pWaitMissing" class="missing-list" style="justify-content:center"></div>
 </div>
+    <div id="pLiveSongRating" class="hidden"></div>
     <div id="pResults" class="hidden"></div>
   </div>
   <div id="pTimeout" class="card hidden timeout-card"><div class="timeout-title">IMPLORE ao maravilhoso adm por mais tempo!!!</div></div>
@@ -582,6 +659,7 @@ html,body{background:var(--bg);color:var(--text)}
 <section id="monitorScreen" class="screen monitor-screen">
   <div class="monitor-room">SALA: <b id="monitorRoomCode"></b></div>
   <div id="monitorStage" class="monitor-stage"></div>
+  <div id="monitorGameProgress" class="monitor-game-progress hidden" aria-label="Progresso da partida"><div class="monitor-game-progress-label"><span>Progresso da partida</span><b id="monitorGameProgressText">0%</b></div><div class="monitor-game-progress-track"><i id="monitorGameProgressFill"></i></div></div>
 </section>
 
 <section id="adminScreen" class="screen">
@@ -595,7 +673,8 @@ html,body{background:var(--bg);color:var(--text)}
         <div class="section-title" style="font-size:29px" id="aRound">Nenhuma rodada</div>
         <div id="aCurrentSongPreview" style="margin-top:14px"></div>
         <div class="spacer"></div>
-        <div class="actions"><button class="btn" id="startBtn">Iniciar rodada</button><button class="btn secondary" id="plus15" disabled>+15s</button><button class="btn danger" id="endBtn" disabled>Revelar música</button><button class="btn" id="revealOwnerBtn" disabled>Revelar donos</button></div>
+        <div class="actions"><button class="btn" id="startBtn">Iniciar rodada</button><button class="btn secondary" id="plus15" disabled>+15s</button><button class="btn secondary" id="revealSongBtn" disabled>Revelar título e artista</button><button class="btn danger" id="endBtn" disabled>Encerrar palpites</button><button class="btn" id="revealOwnerBtn" disabled>Revelar donos</button></div>
+        <div class="card" style="margin-top:14px"><div class="eyebrow">REAÇÕES EXTRAS</div><div class="tiny" style="margin:6px 0 10px">Cada clique libera mais uma reação do tipo escolhido para todos os jogadores.</div><div class="actions"><button class="btn secondary" id="grantLoveBtn">+1 💛 para todos</button><button class="btn secondary" id="grantHateBtn">+1 💩 para todos</button></div><div class="tiny" id="reactionQuotaMsg" style="margin-top:8px"></div></div>
         <div class="spacer"></div>
         <div id="aCountdown"><div class="timer" id="aTimer">—<small>AGUARDE</small></div>
         <div class="progress-label"><span>TEMPO DA RODADA</span><span id="aTimeText">—</span></div>
@@ -654,11 +733,11 @@ const APP_BUILD='v7.8.0-abyss-theme';
 const AVATARS=['😀', '😎', '🤠', '🥳', '🤩', '😈', '👑', '🥸', '🪩', '🎸', '🎧', '🔥', '💿', '🕺', '💃', '🦄', '👽', '🤖', '🍒', '🌈', '⭐', '🫶', '💜', '❤️', '🐶', '🐱', '🦊', '🐸', '🐵', '🐼', '🐻', '🐨', '🐯', '🦁', '🐷', '🐮', '🐧', '🦉', '🦋', '🐢', '🐙', '🦈', '🦥', '🦦'];
 let selectedAvatar=localStorage.getItem('jdm_avatar')||'😀';
 let sb=null, channel=null, game=null, player=null, adminPassword='', adminMode=false, monitorMode=false, localVote=null, ticker=null, autoTimer=null, revealShown=false, playerPresenceTimer=null, adminConnectionsTimer=null, heartbeatBusy=false, reactionPollBusy=false, reactionSubmitBusy=false, lastReactionPollAt=0, publicRefreshPromise=null, publicRefreshQueued=false;
-let lastPublicRoundId=null, voteConfirmedRoundId=null, publicProgress={answered:0,total:0,missing_players:[]}, progressTimer=null, progressRoundId=null, gameProgress={played:0,total:0};
+let lastPublicRoundId=null, voteConfirmedRoundId=null, publicProgress={answered:0,total:0,missing_players:[]}, progressTimer=null, progressRoundId=null, gameProgress={played:0,total:0}, ratingDraft=null;
 let monitorRoundPeople=[], monitorTomatoRoundId=null, monitorRankRevealSeen=new Set();
 let introShownGameId=null, adminBusy=false;
 let mappingPlayers=[], mappingOwners=[], selectedNextSongId=null, csvImportActive=false;
-let pubState={players:[],round:null,rankings:[],roundResults:[],reactions:null,songReactionRankings:[]}, adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,songReactionRankings:[]};
+let pubState={players:[],round:null,rankings:[],roundResults:[],reactions:null,reactionSummary:null,songReactionRankings:[],extraRankings:null}, adminState={songs:[],players:[],round:null,game:null,rankings:[],finalResults:[],scoreboard:null,songReactionRankings:[]};
 let finalRainSeenRanks=new Set();
 const $=id=>document.getElementById(id);
 function rpcRow(data){ return Array.isArray(data) ? (data[0]||null) : (data||null); }
@@ -853,7 +932,10 @@ async function refreshPublicOnce(){
     lastPublicRoundId=newRound?.id||null;
     publicProgress={answered:0,total:(pRes.data||[]).filter(p=>!p.is_admin_owner).length,missing_players:[]};
     pubState.reactions=null;
+    pubState.reactionSummary=null;
     pubState.songReactionRankings=[];
+    pubState.extraRankings=null;
+    ratingDraft=null;
     if(newRound?.id){
       const saved=game?.id?sessionStorage.getItem('jdm_vote_confirmed_'+game.id):null;
       voteConfirmedRoundId=saved===newRound.id?saved:null;
@@ -864,10 +946,15 @@ async function refreshPublicOnce(){
   pubState.players=pRes.data||[];
   pubState.round=newRound;
   pubState.rankings=rankRes.data||[];
-  if(player&&newRound&&['reveal','done'].includes(newRound.status))await refreshRoundReactions(false);
+  if(player&&newRound?.revealed_title&&['voting','reveal','done'].includes(newRound.status))await refreshRoundReactions(false);
+  if(newRound?.revealed_title&&['voting','reveal','done'].includes(newRound.status)){
+    try{pubState.reactionSummary=rpcRow(await rpc('get_public_round_reaction_summary',{p_game_id:game.id,p_round_id:newRound.id}))||null}
+    catch(e){console.debug('public reaction summary',e);pubState.reactionSummary=null}
+  }else pubState.reactionSummary=null;
   if(game.song_rankings_revealed){
     try{pubState.songReactionRankings=await rpc('get_song_reaction_rankings',{p_game_id:game.id})||[]}catch(e){console.debug('song reaction rankings',e);pubState.songReactionRankings=[];}
-  }else pubState.songReactionRankings=[];
+    try{pubState.extraRankings=rpcRow(await rpc('get_game_extra_rankings',{p_game_id:game.id}))||null}catch(e){console.debug('extra rankings',e);pubState.extraRankings=null}
+  }else{pubState.songReactionRankings=[];pubState.extraRankings=null}
   if(pubState.round && ['results','reveal','done'].includes(pubState.round.status)){const rr=await sb.from('round_results').select('choice_player_id,player_name,vote_count').eq('round_id',pubState.round.id).order('vote_count',{ascending:false});if(rr.error)throw rr.error;pubState.roundResults=rr.data||[]}else pubState.roundResults=[];
   if(monitorMode && pubState.round?.owner_revealed){
     try{
@@ -906,6 +993,7 @@ function renderPublic(){
     $('pRoundArea').classList.add('hidden');
     $('pTimeout').classList.add('hidden');
     $('pLobby').classList.add('hidden');
+    $('pLiveSongRating').classList.add('hidden');
     $('pFinal').classList.remove('hidden');
     renderFinal();
     return;
@@ -919,7 +1007,7 @@ function renderPublic(){
 
   if(!r){
     $('pLobby').classList.remove('hidden');
-    $('pVote').classList.add('hidden');$('pWait').classList.add('hidden');$('pResults').classList.add('hidden');
+    $('pVote').classList.add('hidden');$('pWait').classList.add('hidden');$('pLiveSongRating').classList.add('hidden');$('pResults').classList.add('hidden');
     $('pFinal').classList.add('hidden');
     $('pRoundTitle').textContent='Lobby';$('pMsg').textContent='Aguardando o administrador iniciar a primeira rodada.';
     timerUI('pTimer',null);
@@ -943,6 +1031,9 @@ function renderPublic(){
   $('pResults').classList.toggle('hidden',!['results','reveal','done'].includes(r.status));
   if(r.status==='voting'){
     $('pEyebrow').textContent='VOTE AGORA';$('pMsg').textContent='Escolha de quem você acha que é a música.';renderVotePlayers();
+    $('pVoteHint').textContent=r.revealed_title?'O título e o artista foram revelados; os palpites sobre o(s) dono(s) continuam abertos.':'Você não verá o título, o artista ou a resposta.';
+    $('pLiveSongRating').classList.toggle('hidden',!player||!r.revealed_title);
+    if(player&&r.revealed_title)renderLiveSongRating(r);
     const sec=roundTimeRemaining(r);
     timerUI('pTimer',sec,r.duration_sec);updateTimeProgress('p',r);
     if(sec===0 && voteConfirmedRoundId!==r.id){
@@ -951,43 +1042,69 @@ function renderPublic(){
       setPlayerTimeoutState(true);
     }
   }else if(['results','reveal','done'].includes(r.status)){
+    $('pLiveSongRating').classList.add('hidden');
     $('pEyebrow').textContent='RODADA ENCERRADA';$('pMsg').textContent='Resultado e música revelados.';timerUI('pTimer',0);renderResults(true);
   }
   $('pFinal').classList.add('hidden');
 }
 
-function resultRows(){const counts=Object.fromEntries((pubState.players||[]).filter(p=>!p.is_admin_owner).map(p=>[p.id,{id:p.id,name:p.name,avatar:p.avatar_emoji||'😀',votes:0}]));(pubState.roundResults||[]).forEach(v=>{if(counts[v.choice_player_id])counts[v.choice_player_id].votes=v.vote_count||0});return Object.values(counts).sort((a,b)=>b.votes-a.votes||a.name.localeCompare(b.name,'pt-BR'))}
-const SONG_REACTIONS=[{id:'like',emoji:'👍',label:'Gostei'},{id:'dislike',emoji:'👎',label:'Não gostei'},{id:'love',emoji:'💛',label:'Amei'},{id:'hate',emoji:'💩',label:'Odiei'}];
+function resultRows(){const counts=Object.fromEntries((pubState.players||[]).map(p=>[p.id,{id:p.id,name:p.name,avatar:p.is_admin_owner?'👑':p.avatar_emoji||'😀',votes:0}]));(pubState.roundResults||[]).forEach(v=>{if(counts[v.choice_player_id])counts[v.choice_player_id].votes=v.vote_count||0});return Object.values(counts).sort((a,b)=>b.votes-a.votes||a.name.localeCompare(b.name,'pt-BR'))}
+const SONG_REACTIONS=[{id:'love',emoji:'💛',label:'Amei'},{id:'hate',emoji:'💩',label:'Odiei'}];
 async function refreshRoundReactions(redraw=true){
   const r=pubState.round;
-  if(!game||!player||!r||!['reveal','done'].includes(r.status))return;
+  if(!game||!player||!r||!r.revealed_title||!['voting','reveal','done'].includes(r.status))return;
   try{
     const data=await rpc('get_round_reactions',{p_game_id:game.id,p_round_id:r.id,p_player_id:player.id,p_session_token:sessionToken()});
     if(pubState.round?.id!==r.id)return;
-    pubState.reactions=data||{counts:{},love_remaining:3,hate_remaining:3,open:r.status==='reveal'};
+    pubState.reactions=data||{counts:{},ratings:{},love_remaining:0,hate_remaining:0,open:false};
+    pubState.reactionSummary={visible:true,counts:data?.counts||{},ratings:data?.ratings||{},rating_average:data?.rating_average??null,rating_count:Number(data?.rating_count||0)};
     lastReactionPollAt=Date.now();
     if(redraw&&!monitorMode)updateSongReactionPanel();
   }catch(e){console.debug('song reactions',e)}
 }
 function renderSongReactionPanel(r){
   if(!player||!r?.revealed_title)return '';
-  const state=pubState.reactions||{counts:{},my_reaction:null,love_remaining:3,hate_remaining:3,open:r.status==='reveal'};
-  const counts=state.counts||{}, open=r.status==='reveal'&&state.open!==false, locked=!!state.my_reaction;
+  const state=pubState.reactions||{counts:{},my_reaction:null,my_rating:null,love_remaining:0,hate_remaining:0,open:r.status==='voting'};
+  const counts=state.counts||{}, open=r.status==='voting'&&roundTimeRemaining(r)>0&&state.open!==false;
+  const rating=state.my_rating==null?Number(ratingDraft||0):Number(state.my_rating);
+  const ratingLocked=state.my_rating!=null;
   const buttons=SONG_REACTIONS.map(x=>{
     const selected=state.my_reaction===x.id;
     const capped=(x.id==='love'&&Number(state.love_remaining||0)<=0)||(x.id==='hate'&&Number(state.hate_remaining||0)<=0);
-    return `<button class="song-reaction-btn ${selected?'selected':''}" type="button" data-song-reaction="${x.id}" ${!open||locked||capped||reactionSubmitBusy?'disabled':''}><span class="song-reaction-emoji">${x.emoji}</span><span>${x.label}</span><span class="song-reaction-count">${Number(counts[x.id]||0)}</span></button>`;
+    return `<button class="song-reaction-btn ${selected?'selected':''}" type="button" data-song-reaction="${x.id}" ${!open||!!state.my_reaction||capped||reactionSubmitBusy?'disabled':''}><span class="song-reaction-emoji">${x.emoji}</span><span>${x.label}</span><span class="song-reaction-count">${Number(counts[x.id]||0)} · ${x.id==='love'?Number(state.love_remaining||0):Number(state.hate_remaining||0)} restantes</span></button>`;
   }).join('');
   const selected=SONG_REACTIONS.find(x=>x.id===state.my_reaction);
-  return `<section class="song-reaction-panel" aria-label="Reação à música"><div class="song-reaction-head"><div><div class="eyebrow">A SUA OPINIÃO</div><div class="song-reaction-title">O que achou desta música?</div></div><div class="tiny">${selected?`Sua reação: ${selected.emoji} ${selected.label}`:'Escolha uma reação'}</div></div><div class="song-reaction-grid">${buttons}</div><div class="song-reaction-note">👍 e 👎 sem limite. 💛 ${Number(state.love_remaining||0)} de 3 restantes · 💩 ${Number(state.hate_remaining||0)} de 3 restantes.${locked?' Sua reação foi registrada e não pode ser alterada.':open?' Você pode escolher uma reação até o fim da rodada.':' A rodada foi encerrada.'}</div></section>`;
+  const summary=pubState.reactionSummary||{};
+  const average=summary.rating_average==null?'—':Number(summary.rating_average).toFixed(2).replace('.',',');
+  return `<section class="song-reaction-panel" aria-label="Avaliação da música"><div class="song-reaction-head"><div><div class="eyebrow">AVALIE A MÚSICA</div><div class="song-reaction-title">Dê de meia a cinco estrelas</div></div><div class="tiny">${ratingLocked?`Sua nota: ${Number(state.my_rating).toFixed(1).replace('.',',')} ★`:'Arraste para escolher a nota'}</div></div><div class="star-rating-card"><div class="star-rating-head"><b>Nota da turma</b><span class="tiny">${average} ★ · ${Number(summary.rating_count||0)} avaliações</span></div><div class="star-rating-track"><span class="star-rating-back">★★★★★</span><span class="star-rating-fill" data-star-fill style="width:${rating/5*100}%">★★★★★</span><input aria-label="Nota de meia estrela a cinco estrelas" data-star-rating type="range" min="0" max="5" step="0.5" value="${rating}" ${!open||ratingLocked||reactionSubmitBusy?'disabled':''}><span class="star-rating-thumb" data-star-thumb style="left:${rating/5*100}%"></span></div><div class="star-rating-head"><span class="tiny" data-star-label>${rating?`${rating.toFixed(1).replace('.',',')} estrelas`:'Arraste a barra para escolher'}</span><button class="btn secondary" type="button" data-submit-rating ${!open||ratingLocked||!rating||reactionSubmitBusy?'disabled':''}>Confirmar nota</button></div></div><div class="song-reaction-head" style="margin-top:18px"><div><div class="eyebrow">REAÇÃO EXTREMA</div><div class="song-reaction-title">Coração e cocô são extras às estrelas</div></div><div class="tiny">${selected?`Sua reação: ${selected.emoji} ${selected.label}`:'Escolha uma reação opcional'}</div></div><div class="song-reaction-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${buttons}</div><div class="song-reaction-note">Cada jogador pode escolher apenas um emoji extremo por música. A nota e o emoji são independentes.${ratingLocked?' Sua nota está registrada e não pode ser alterada.':open?' Você pode avaliar enquanto os palpites continuam abertos.':' A votação desta rodada foi encerrada.'}${state.my_reaction?' Sua reação extrema também está registrada e não pode ser alterada.':''}</div></section>`;
+}
+function renderLiveSongRating(r){const node=$('pLiveSongRating');if(!node)return;node.innerHTML=`<div class="live-song-card"><div class="eyebrow">MÚSICA REVELADA · PALPITES AINDA ABERTOS</div><div class="live-song-title">${esc(r.revealed_title||'')}</div><div class="live-song-artist">${esc(r.revealed_artist||'')}</div><div id="liveReactionSummary">${liveReactionSummaryMarkup(pubState.reactionSummary)}</div>${renderSongReactionPanel(r)}</div>`;bindSongReactionButtons()}
+function liveReactionSummaryMarkup(summary){if(!summary?.visible)return '';const c=summary.counts||{};const average=summary.rating_average==null?'—':Number(summary.rating_average).toFixed(2).replace('.',',');return `<div class="live-reaction-summary"><span class="live-reaction-chip"><i>⭐</i>${average}<small>· ${Number(summary.rating_count||0)} notas</small></span><span class="live-reaction-chip"><i>💛</i>${Number(c.love||0)}</span><span class="live-reaction-chip"><i>💩</i>${Number(c.hate||0)}</span></div>`}
+function bindSongReactionButtons(){
+  document.querySelectorAll('[data-song-reaction]').forEach(b=>b.onclick=()=>submitSongReaction(b.dataset.songReaction));
+  document.querySelectorAll('[data-star-rating]').forEach(input=>input.oninput=()=>{
+    ratingDraft=Number(input.value)||null;
+    const card=input.closest('.star-rating-card');if(!card)return;
+    const pct=(Number(input.value)||0)*20;
+    card.querySelector('[data-star-fill]').style.width=pct+'%';card.querySelector('[data-star-thumb]').style.left=pct+'%';
+    card.querySelector('[data-star-label]').textContent=ratingDraft?`${ratingDraft.toFixed(1).replace('.',',')} estrelas`:'Arraste a barra para escolher';
+    card.querySelector('[data-submit-rating]').disabled=!ratingDraft||reactionSubmitBusy;
+  });
+  document.querySelectorAll('[data-submit-rating]').forEach(b=>b.onclick=()=>submitSongRating());
+}
+async function submitSongRating(){
+  if(reactionSubmitBusy||!ratingDraft||!player||!game||pubState.round?.status!=='voting')return;
+  reactionSubmitBusy=true;
+  try{await rpc('cast_song_rating',{p_game_id:game.id,p_round_id:pubState.round.id,p_player_id:player.id,p_session_token:sessionToken(),p_rating:ratingDraft});await refreshRoundReactions(false)}
+  catch(e){alert(e.message||'Não foi possível salvar sua nota.')}finally{reactionSubmitBusy=false;updateSongReactionPanel();if(pubState.round?.status==='voting')renderLiveSongRating(pubState.round)}
 }
 async function submitSongReaction(reaction){
-  if(reactionSubmitBusy||!player||!game||pubState.round?.status!=='reveal')return;
+  if(reactionSubmitBusy||!player||!game||pubState.round?.status!=='voting'||!pubState.round?.revealed_title)return;
   reactionSubmitBusy=true;
   try{
     await rpc('cast_song_reaction',{p_game_id:game.id,p_round_id:pubState.round.id,p_player_id:player.id,p_session_token:sessionToken(),p_reaction:reaction});
     await refreshRoundReactions(false);
-  }catch(e){alert(e.message||'Não foi possível salvar sua reação.')}finally{reactionSubmitBusy=false;updateSongReactionPanel()}
+  }catch(e){alert(e.message||'Não foi possível salvar sua reação.')}finally{reactionSubmitBusy=false;updateSongReactionPanel();if(pubState.round?.status==='voting')renderLiveSongRating(pubState.round)}
 }
 function normalizePlayerLabel(v){
   return String(v??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
@@ -1007,15 +1124,15 @@ function renderResults(reveal=false){
   const max=Math.max(0,...rows.map(x=>x.votes));
   const correctIds=getCorrectPlayerIds(r,rows);
   const songHtml=(r.revealed_title||r.revealed_artist||r.revealed_album_art_url)?'<div class="reveal-answer">'+(r.revealed_album_art_url?'<img class="cover" src="'+esc(r.revealed_album_art_url)+'" onerror="this.style.display=\'none\'">':'')+'<div class="song">'+esc(r.revealed_title||'')+'</div><div class="artist">'+esc(r.revealed_artist||'')+'</div>'+(r.owner_revealed?'<div class="eyebrow" style="margin-top:14px">DONO(S)</div><div class="answer-owner">'+esc(r.revealed_owner||'')+'</div>':'')+'</div>':'';
-  const viewKey=JSON.stringify([r.id,r.status,r.owner_revealed,r.revealed_title,r.revealed_artist,r.revealed_owner,r.revealed_album_art_url,rows.map(x=>[x.id,x.votes]),pubState.reactions]);
+  const viewKey=JSON.stringify([r.id,r.status,r.owner_revealed,r.revealed_title,r.revealed_artist,r.revealed_owner,r.revealed_album_art_url,rows.map(x=>[x.id,x.votes]),pubState.reactions,pubState.reactionSummary]);
   if($('pResults').dataset.renderKey===viewKey)return;
   $('pResults').dataset.renderKey=viewKey;
-  $('pResults').innerHTML='<div class="round-results-hero"><div class="reveal-wrap"><div class="reveal">'+songHtml+'<div class="eyebrow" style="margin-top:22px">'+(r.owner_revealed?'RESPOSTA REVELADA':'RESULTADO DA RODADA')+'</div><div class="tiny" style="margin-top:7px">Distribuição dos palpites</div><div class="bars">'+(rows.map(x=>{const isCorrect=correctIds.has(String(x.id));return '<div class="bar-row'+(isCorrect?' correct-bar':'')+'" data-correct="'+(isCorrect?'true':'false')+'"><div class="bar-name">'+esc(x.avatar||'😀')+' '+esc(x.name)+'</div><div class="bar"><i style="width:'+(max?x.votes/max*100:0)+'%"></i></div><div class="bar-n">'+x.votes+'</div></div>'}).join('')||'<div class="tiny">Ninguém votou.</div>')+'</div></div></div><div id="songReactionPanel">'+renderSongReactionPanel(r)+'</div></div>';
+  $('pResults').innerHTML='<div class="round-results-hero"><div class="reveal-wrap"><div class="reveal">'+songHtml+'<div class="eyebrow" style="margin-top:22px">'+(r.owner_revealed?'RESPOSTA REVELADA':'RESULTADO DA RODADA')+'</div><div class="tiny" style="margin-top:7px">Distribuição dos palpites</div><div class="bars">'+(rows.map(x=>{const isCorrect=correctIds.has(String(x.id));return '<div class="bar-row'+(isCorrect?' correct-bar':'')+'" data-correct="'+(isCorrect?'true':'false')+'"><div class="bar-name">'+esc(x.avatar||'😀')+' '+esc(x.name)+'</div><div class="bar"><i style="width:'+(max?x.votes/max*100:0)+'%"></i></div><div class="bar-n">'+x.votes+'</div></div>'}).join('')||'<div class="tiny">Ninguém votou.</div>')+'</div></div></div><div id="resultReactionSummary">'+liveReactionSummaryMarkup(pubState.reactionSummary)+'</div><div id="songReactionPanel">'+renderSongReactionPanel(r)+'</div></div>';
   bindSongReactionButtons();
   if(r.owner_revealed&&correctIds.size&&!revealShown){revealShown=true;const owner=rows.find(x=>correctIds.has(String(x.id)));emojiRain(owner?.avatar||'😀');}
 }
 function bindSongReactionButtons(){document.querySelectorAll('[data-song-reaction]').forEach(b=>b.onclick=()=>submitSongReaction(b.dataset.songReaction))}
-function updateSongReactionPanel(){const node=$('songReactionPanel');if(!node||!pubState.round)return;node.innerHTML=renderSongReactionPanel(pubState.round);bindSongReactionButtons()}
+function updateSongReactionPanel(){const node=$('songReactionPanel');if(node&&pubState.round)node.innerHTML=renderSongReactionPanel(pubState.round);const summary=$('resultReactionSummary');if(summary)summary.innerHTML=liveReactionSummaryMarkup(pubState.reactionSummary);const live=$('liveReactionSummary');if(live)live.innerHTML=liveReactionSummaryMarkup(pubState.reactionSummary);bindSongReactionButtons()}
 
 function playStartIntro(){
   const overlay=$('startIntro'), word=$('startIntroWord');
@@ -1033,8 +1150,14 @@ function playStartIntro(){
 }
 
 function reactionRankingsMarkup(rows){
-  const defs=[{id:'dislike',emoji:'👎',title:'Mais disliked'},{id:'like',emoji:'👍',title:'Mais liked'},{id:'love',emoji:'💛',title:'Mais amadas'},{id:'hate',emoji:'💩',title:'Mais odiadas'}];
-  return `<div class="reaction-ranking"><div class="eyebrow">A ESCOLHA DA TURMA</div><div class="reaction-ranking-title">As músicas que marcaram a partida</div><div class="reaction-ranking-grid">${defs.map(def=>{const items=(rows||[]).filter(x=>x.reaction===def.id).sort((a,b)=>Number(a.ranking_position)-Number(b.ranking_position)||a.title.localeCompare(b.title,'pt-BR'));return `<section class="reaction-ranking-card"><h3><span>${def.emoji}</span>${def.title}</h3>${items.length?items.map(x=>`<div class="reaction-ranking-row"><div class="reaction-ranking-place">${x.ranking_position}º</div><div class="reaction-ranking-song"><b>${esc(x.title)}</b><small>${esc(x.artist||'')}</small><small class="reaction-owner">${esc(x.owner_player_names||'Dono não identificado')}</small></div><div class="reaction-ranking-count">${Number(x.reaction_count)} × ${def.emoji}</div></div>`).join(''):'<div class="reaction-ranking-empty">Ninguém usou esta reação.</div>'}</section>`}).join('')}</div></div>`;
+  const defs=[{id:'rating_best',emoji:'⭐',title:'5 MELHORES NOTAS',rating:true},{id:'rating_worst',emoji:'☆',title:'5 PIORES NOTAS',rating:true},{id:'love',emoji:'💛',title:'MAIS AMADAS'},{id:'hate',emoji:'💩',title:'MAIS ODIADAS'}];
+  return `<div class="reaction-ranking"><div class="eyebrow">A ESCOLHA DA TURMA</div><div class="reaction-ranking-title">Músicas mais amadas, odiadas e avaliadas</div><div class="reaction-ranking-grid">${defs.map(def=>{const items=(rows||[]).filter(x=>x.reaction===def.id).sort((a,b)=>Number(a.ranking_position)-Number(b.ranking_position)||a.title.localeCompare(b.title,'pt-BR'));return `<section class="reaction-ranking-card"><h3><span>${def.emoji}</span>${def.title}</h3>${items.length?items.map(x=>`<div class="reaction-ranking-row"><div class="reaction-ranking-place">${x.ranking_position}º</div><div class="reaction-ranking-song"><b>${esc(x.title)}</b><small>${esc(x.artist||'')}</small><small class="reaction-owner">${esc(x.owner_player_names||'Dono não identificado')}</small></div><div class="reaction-ranking-count">${def.rating?`${Number(x.average_rating).toFixed(2).replace('.',',')} ★ · ${Number(x.reaction_count)} notas`:`${Number(x.reaction_count)} × ${def.emoji}`}</div></div>`).join(''):'<div class="reaction-ranking-empty">Sem avaliações nesta categoria.</div>'}</section>`}).join('')}</div></div>`;
+}
+function extraRankingsMarkup(extra){
+  if(!extra)return '';
+  const artists=Array.isArray(extra.artists)?extra.artists:[],reactors=Array.isArray(extra.reactors)?extra.reactors:[];
+  const render=(title,emoji,items,label,nameKey,valueKey)=>`<section class="reaction-ranking-card"><h3><span>${emoji}</span>${title}</h3>${items.length?items.map(x=>`<div class="reaction-ranking-row"><div class="reaction-ranking-place">${Number(x.rank)}º</div><div class="reaction-ranking-song"><b>${esc(x[nameKey]||'')}</b><small>${Number(x[valueKey]||0)} ${label}</small></div></div>`).join(''):'<div class="reaction-ranking-empty">Ainda sem dados.</div>'}</section>`;
+  return `<div class="reaction-ranking"><div class="eyebrow">DESTAQUES DA PARTIDA</div><div class="reaction-ranking-title">Artistas e jogadores em destaque</div><div class="reaction-ranking-grid">${render('Artistas mais repetidos','🎤',artists,'músicas','artist','song_count')}${render('Jogadores com mais reações','💛',reactors,'reações extremas','name','reaction_count')}</div></div>`;
 }
 function groupParticipantRanks(items){
   const map=new Map();
@@ -1050,7 +1173,7 @@ function participantRanksMarkup(items,avatarMap={}){
 function renderFinal(){
   $('pFinal').classList.remove('hidden');
   if(game?.song_rankings_revealed){
-    $('pFinal').innerHTML=`<div class="card"><div class="eyebrow">ANTES DO PÓDIO</div><div class="section-title">Rankings das reações</div><p class="muted">A turma escolheu suas favoritas e suas mais controversas.</p>${reactionRankingsMarkup(pubState.songReactionRankings||[])}</div>`;
+    $('pFinal').innerHTML=`<div class="card"><div class="eyebrow">ANTES DO PÓDIO</div><div class="section-title">Avaliações da turma</div><p class="muted">As estrelas são independentes dos emojis extremos 💛 e 💩.</p>${reactionRankingsMarkup(pubState.songReactionRankings||[])}${extraRankingsMarkup(pubState.extraRankings)}</div>`;
     return;
   }
   const list=[...(pubState.rankings||[])].sort((a,b)=>b.rank-a.rank);
@@ -1109,8 +1232,11 @@ function renderAdmin(){
   const roundActive=!!r && ['voting','results','reveal'].includes(r.status);
   $('startBtn').disabled=adminBusy||roundActive;
   $('plus15').disabled=adminBusy||!isVoting;
+  $('revealSongBtn').disabled=adminBusy||!isVoting||!!r.revealed_title;
   $('endBtn').disabled=adminBusy||!isVoting;
   $('revealOwnerBtn').disabled=adminBusy||!isRevealable||!!r.owner_revealed;
+  $('grantLoveBtn').disabled=adminBusy||a.game?.phase==='finished';
+  $('grantHateBtn').disabled=adminBusy||a.game?.phase==='finished';
   if(isVoting){const sec=roundTimeRemaining(r);timerUI('aTimer',sec);updateTimeProgress('a',r);$('aProgress').style.width=gameProgressPercent()+'%'}
   else{timerUI('aTimer',0);updateTimeProgress('a',r);$('aProgress').style.width=gameProgressPercent()+'%'}
   $('aProgressText').textContent=`${gameProgressPercent()}% concluído`;
@@ -1345,8 +1471,9 @@ function monitorTomatoRain(){
 }
 function renderMonitor(){
   const stage=$('monitorStage');if(!stage)return;
+  updateMonitorGameProgress();
   const r=pubState.round;
-  const viewKey=JSON.stringify([game?.phase,r?.id,r?.status,r?.owner_revealed,r?.revealed_title,r?.revealed_artist,r?.revealed_owner,pubState.players?.map(p=>[p.id,p.name,p.avatar_emoji,p.is_admin_owner]),pubState.roundResults?.map(x=>[x.choice_player_id,x.vote_count]),pubState.rankings?.map(x=>[x.player_id,x.rank,x.score]),pubState.songReactionRankings]);
+  const viewKey=JSON.stringify([game?.phase,r?.id,r?.status,r?.owner_revealed,r?.revealed_title,r?.revealed_artist,r?.revealed_owner,pubState.players?.map(p=>[p.id,p.name,p.avatar_emoji,p.is_admin_owner]),pubState.roundResults?.map(x=>[x.choice_player_id,x.vote_count]),pubState.rankings?.map(x=>[x.player_id,x.rank,x.score]),pubState.reactionSummary,pubState.songReactionRankings,pubState.extraRankings]);
   if(stage.dataset.renderKey===viewKey){updateCountdownVisibility();return;}
   stage.dataset.renderKey=viewKey;
   $('monitorRoomCode').textContent=monitorRoomCode();
@@ -1355,7 +1482,7 @@ function renderMonitor(){
   const gpct=total?Math.round(played/total*100):0;
   if(game?.phase==='final_ranking'||game?.phase==='finished'){
     if(game.song_rankings_revealed){
-      stage.innerHTML=`<div class="monitor-panel"><div class="monitor-kicker">A ESCOLHA DA TURMA</div><div class="monitor-final-title">Rankings das reações</div>${reactionRankingsMarkup(pubState.songReactionRankings||[])}</div>`;
+      stage.innerHTML=`<div class="monitor-panel"><div class="monitor-kicker">A ESCOLHA DA TURMA</div><div class="monitor-final-title">Avaliações da turma</div>${reactionRankingsMarkup(pubState.songReactionRankings||[])}${extraRankingsMarkup(pubState.extraRankings)}</div>`;
       return;
     }
     const adminIds=new Set((pubState.players||[]).filter(p=>p.is_admin_owner).map(p=>String(p.id)));
@@ -1381,6 +1508,7 @@ function renderMonitor(){
     stage.innerHTML=`<div class="monitor-panel monitor-voting">
       <div class="monitor-kicker">VOTAÇÃO AO VIVO</div>
       <div class="monitor-round-label">RODADA ${r.number} DE ${total||'—'}</div>
+      ${r.revealed_title?`<div class="monitor-voting-song"><div class="monitor-kicker">MÚSICA REVELADA · PALPITES ABERTOS</div><div class="monitor-song-title">${esc(r.revealed_title)}</div><div class="monitor-song-artist">${esc(r.revealed_artist||'')}</div>${liveReactionSummaryMarkup(pubState.reactionSummary)}</div>`:''}
       <div id="monitorCountdown"><div class="monitor-timer" id="monitorTimer">${sec}<small>SEGUNDOS</small></div>
       <div class="monitor-timebar"><i id="monitorTimebarFill" style="width:${pct}%"></i></div>
       <div class="monitor-progress-meta"><span>Tempo restante</span><span id="monitorPlayedProgress">${gpct}% da partida concluída</span></div></div>
@@ -1390,12 +1518,12 @@ function renderMonitor(){
     return;
   }
   if(r.status==='results'){
-    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}</div>`;
+    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}${liveReactionSummaryMarkup(pubState.reactionSummary)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}</div>`;
     return;
   }
   if(r.status==='reveal'||r.status==='done'){
     const ownerIsRevealed=r.owner_revealed===true||String(r.owner_revealed).toLowerCase()==='true';
-    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}${ownerIsRevealed?monitorRenderPeople():''}</div>`;
+    stage.innerHTML=`<div class="monitor-panel">${monitorSongMarkup(r)}${liveReactionSummaryMarkup(pubState.reactionSummary)}<div class="monitor-kicker" style="margin-top:26px">PALPITES DA TURMA</div>${monitorBarMarkup()}${ownerIsRevealed?monitorRenderPeople():''}</div>`;
     if(r.owner_revealed && monitorTomatoRoundId!==r.id){
       monitorTomatoRoundId=r.id;
       requestAnimationFrame(()=>setTimeout(monitorTomatoRain,120));
@@ -1471,6 +1599,7 @@ function startTicker(){
   },1000)
 }
 function updateMonitorTicker(){
+  updateMonitorGameProgress();
   const r=pubState.round;if(!r||r.status!=='voting')return;
   const timer=$('monitorTimer'),fill=$('monitorTimebarFill'),progress=$('monitorPlayedProgress');
   if(!timer||!fill||!progress)return;
@@ -1479,6 +1608,16 @@ function updateMonitorTicker(){
   timer.innerHTML=`${roundTimeRemaining(r)}<small>SEGUNDOS</small>`;
   fill.style.width=roundTimePercent(r)+'%';
   progress.textContent=`${gameProgressPercent()}% da partida concluída`;
+}
+function updateMonitorGameProgress(){
+  const node=$('monitorGameProgress');if(!node)return;
+  const total=Math.max(0,Number(gameProgress.total||0));
+  const played=Math.max(0,Number(gameProgress.played||0));
+  const pct=total?Math.max(0,Math.min(100,Math.round(played/total*100))):0;
+  node.classList.toggle('hidden',!total);
+  const text=$('monitorGameProgressText'),fill=$('monitorGameProgressFill');
+  if(text)text.textContent=`${pct}% · ${Math.min(played,total)}/${total}`;
+  if(fill)fill.style.width=pct+'%';
 }
 function monitorMissingPlayersMarkup(){
   const missing=publicProgress.missing_players||[];
@@ -1512,6 +1651,22 @@ async function plus15(){
   adminBusy=true;renderAdmin();
   try{await rpc('admin_extend_round',{p_game_id:game.id,p_password:adminPassword});await refreshPublic();await refreshAdmin();startTicker()}
   catch(e){alert(e.message)}
+  finally{adminBusy=false;await refreshAdmin()}
+}
+async function revealSong(){
+  if(adminBusy||adminState.round?.status!=='voting'||adminState.round?.revealed_title)return;
+  adminBusy=true;renderAdmin();
+  try{await rpc('admin_reveal_song',{p_game_id:game.id,p_password:adminPassword});await refreshPublic();await refreshAdmin()}
+  catch(e){alert(e.message||'Não foi possível revelar a música.')}
+  finally{adminBusy=false;await refreshAdmin()}
+}
+async function grantExtraReaction(reaction){
+  if(adminBusy||!game)return;
+  adminBusy=true;renderAdmin();
+  try{
+    const count=await rpc('admin_grant_reaction_to_all',{p_game_id:game.id,p_password:adminPassword,p_reaction:reaction});
+    $('reactionQuotaMsg').textContent=`Liberada(s) ${Number(count)||1} reação(ões) extra(s) deste tipo para todos nesta partida.`;
+  }catch(e){alert(e.message||'Não foi possível liberar reações extras.')}
   finally{adminBusy=false;await refreshAdmin()}
 }
 async function endRound(){
@@ -1778,18 +1933,21 @@ async function exportImage(){
     ranking.sort((a,b)=>Number(a.rank)-Number(b.rank)||a.name.localeCompare(b.name,'pt-BR'));
     const reactions=await rpc('admin_get_song_reaction_rankings',{p_game_id:game.id,p_password:adminPassword});
     const reactionRows=Array.isArray(reactions)?reactions:[];
+    const extra=rpcRow(await rpc('get_game_extra_rankings',{p_game_id:game.id}))||{};
+    const artists=Array.isArray(extra.artists)?extra.artists:[],reactors=Array.isArray(extra.reactors)?extra.reactors:[];
     const c=$('shareCanvas'),ctx=c.getContext('2d');
-    const W=1080,H=1920;c.width=W;c.height=H;ctx.clearRect(0,0,W,H);
+    const W=1080,H=2280;c.width=W;c.height=H;ctx.clearRect(0,0,W,H);
     const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0a2830');bg.addColorStop(.46,'#061d23');bg.addColorStop(1,'#041318');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
     const glow=ctx.createRadialGradient(100,60,0,100,60,650);glow.addColorStop(0,'rgba(86,198,214,.28)');glow.addColorStop(1,'rgba(86,198,214,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,700,600);
     const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
     const card=(x,y,w,h)=>{rr(x,y,w,h,23);ctx.fillStyle='rgba(10,40,48,.92)';ctx.fill();ctx.strokeStyle='rgba(86,198,214,.19)';ctx.lineWidth=2;ctx.stroke()};
     const fit=(value,max,font)=>{let s=String(value||'');ctx.font=font;while(s.length>4&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);return s.length<String(value||'').length?s+'…':s};
-    const totalReactions=reactionRows.reduce((sum,x)=>sum+Number(x.reaction_count||0),0);
+    const totalReactions=reactionRows.filter(x=>['love','hate'].includes(x.reaction)).reduce((sum,x)=>sum+Number(x.reaction_count||0),0);
+    const totalRatings=reactionRows.filter(x=>x.reaction==='rating_best').reduce((sum,x)=>sum+Number(x.reaction_count||0),0);
     ctx.fillStyle='#56c6d6';ctx.font='800 17px Arial';ctx.fillText('CLUBE DE VINIL  ·  RESULTADOS DA PARTIDA',66,64);
     ctx.fillStyle='#e8f6f7';ctx.font='900 55px Arial';ctx.fillText('O DERRADEIRO JOGO',62,130);ctx.fillText('DA MÚSICA',62,190);
     ctx.fillStyle='#a7c0c4';ctx.font='600 20px Arial';ctx.fillText(`SALA ${(game?.code||'').toUpperCase()}  ·  EDIÇÃO ${APP_YEAR}`,66,230);
-    const kpis=[['RODADAS',String(rounds.length)],['JOGADORES',String(players.length)],['REAÇÕES',String(totalReactions)]];
+    const kpis=[['RODADAS',String(rounds.length)],['JOGADORES',String(players.length)],['NOTAS EM ESTRELAS',String(totalRatings)]];
     kpis.forEach((item,i)=>{const x=66+i*322;card(x,265,300,104);ctx.fillStyle='#8faeb4';ctx.font='700 14px Arial';ctx.fillText(item[0],x+19,299);ctx.fillStyle='#a5eef2';ctx.font='900 37px Arial';ctx.fillText(item[1],x+19,350)});
 
     card(66,394,948,358);ctx.fillStyle='#65d2df';ctx.font='800 15px Arial';ctx.fillText('PÓDIO DA PARTIDA',92,431);ctx.fillStyle='#fff6e6';ctx.font='900 29px Arial';ctx.fillText('Quem acertou mais?',92,470);
@@ -1797,16 +1955,18 @@ async function exportImage(){
     if(!groups.length){ctx.fillStyle='#8faeb4';ctx.font='600 18px Arial';ctx.fillText('O placar aparecerá aqui após a partida.',92,535)}
     groups.forEach((g,i)=>{const y=515+i*43;ctx.fillStyle=i===0?'#9cecf1':'#b8d4d7';ctx.font='900 18px Arial';ctx.fillText(`${g.rank}º`,94,y);const names=g.players.map(x=>x.name).join(' · ');ctx.fillStyle='#e1f3f4';ctx.font='700 17px Arial';ctx.fillText(fit(names,650,'700 17px Arial'),160,y);ctx.textAlign='right';ctx.fillStyle='#87dce4';ctx.font='800 16px Arial';ctx.fillText(`${g.score} acertos`,980,y);ctx.textAlign='left'});
 
-    const cats=[{id:'dislike',emoji:'👎',title:'MAIS DISLIKED',accent:'#d8a04b'},{id:'like',emoji:'👍',title:'MAIS LIKED',accent:'#f2c66d'},{id:'love',emoji:'💛',title:'MAIS AMADAS',accent:'#ffdb70'},{id:'hate',emoji:'💩',title:'MAIS ODIADAS',accent:'#d99d56'}];
+    const cats=[{id:'rating_best',emoji:'⭐',title:'5 MELHORES NOTAS',accent:'#9cecf1',rating:true},{id:'rating_worst',emoji:'☆',title:'5 PIORES NOTAS',accent:'#75d4df',rating:true},{id:'love',emoji:'💛',title:'MAIS AMADAS',accent:'#ffdb70'},{id:'hate',emoji:'💩',title:'MAIS ODIADAS',accent:'#d99d56'}];
     const positions=[[66,784],[552,784],[66,1217],[552,1217]];
     cats.forEach((cat,index)=>{
       const [x,y]=positions[index];card(x,y,462,410);ctx.fillStyle=cat.accent;ctx.font='800 15px Arial';ctx.fillText(cat.emoji+'  '+cat.title,x+23,y+36);
-      const items=reactionRows.filter(z=>z.reaction===cat.id).sort((a,b)=>Number(a.ranking_position)-Number(b.ranking_position)||a.title.localeCompare(b.title,'pt-BR')).slice(0,3);
-      if(!items.length){ctx.fillStyle='#aa9c85';ctx.font='600 15px Arial';ctx.fillText('Ainda sem reações.',x+24,y+83);return}
-      items.forEach((song,i)=>{const yy=y+88+i*99;ctx.fillStyle='#75d4df';ctx.font='900 18px Arial';ctx.fillText(`${song.ranking_position}º`,x+24,yy);ctx.fillStyle='#e1f3f4';ctx.font='800 16px Arial';ctx.fillText(fit(song.title,360,'800 16px Arial'),x+68,yy);ctx.fillStyle='#8faeb4';ctx.font='600 12px Arial';ctx.fillText(fit(song.artist||'',345,'600 12px Arial'),x+68,yy+23);rr(x+67,yy+39,365,32,10);ctx.fillStyle='rgba(86,198,214,.08)';ctx.fill();ctx.fillStyle=cat.accent;ctx.font='800 13px Arial';ctx.fillText(`${Number(song.reaction_count)} ${cat.emoji} ${Number(song.reaction_count)===1?'reação':'reações'}`,x+80,yy+60)});
+      const items=reactionRows.filter(z=>z.reaction===cat.id).sort((a,b)=>Number(a.ranking_position)-Number(b.ranking_position)||a.title.localeCompare(b.title,'pt-BR')).slice(0,5);
+      if(!items.length){ctx.fillStyle='#aa9c85';ctx.font='600 15px Arial';ctx.fillText(cat.rating?'Ainda sem notas.':'Ainda sem reações.',x+24,y+83);return}
+      items.forEach((song,i)=>{const yy=y+80+i*62;ctx.fillStyle='#75d4df';ctx.font='900 16px Arial';ctx.fillText(`${song.ranking_position}º`,x+23,yy);ctx.fillStyle='#e1f3f4';ctx.font='800 14px Arial';ctx.fillText(fit(song.title,340,'800 14px Arial'),x+62,yy);ctx.fillStyle='#8faeb4';ctx.font='600 11px Arial';ctx.fillText(fit(`${song.artist||''} · ${song.owner_player_names||'dono não identificado'}`,340,'600 11px Arial'),x+62,yy+17);ctx.fillStyle=cat.accent;ctx.font='800 12px Arial';ctx.textAlign='right';ctx.fillText(cat.rating?`${Number(song.average_rating).toFixed(2).replace('.',',')} ★ · ${Number(song.reaction_count)} notas`:`${Number(song.reaction_count)} ${cat.emoji}`,x+438,yy+42);ctx.textAlign='left'});
     });
-    card(66,1650,948,165);ctx.fillStyle='#65d2df';ctx.font='800 15px Arial';ctx.fillText('COMO A TURMA OUVIU',92,1688);ctx.fillStyle='#e8f6f7';ctx.font='700 19px Arial';ctx.fillText(`${totalReactions} reações registradas em ${rounds.length} rodadas`,92,1730);ctx.fillStyle='#8faeb4';ctx.font='600 14px Arial';ctx.fillText('👍 e 👎 sem limite  ·  💛 até 3  ·  💩 até 3 por jogador',92,1766);
-    ctx.fillStyle='#83a4aa';ctx.font='600 13px Arial';ctx.fillText('o derradeiro jogo da música  ·  feito para compartilhar',66,1870);
+    const extraCard=(x,y,w,title,emoji,items,nameKey,valueKey,label)=>{card(x,y,w,405);ctx.fillStyle='#65d2df';ctx.font='800 15px Arial';ctx.fillText(emoji+'  '+title,x+24,y+37);if(!items.length){ctx.fillStyle='#8faeb4';ctx.font='600 14px Arial';ctx.fillText('Ainda sem dados.',x+24,y+80);return}items.slice(0,5).forEach((item,i)=>{const yy=y+83+i*58;ctx.fillStyle='#75d4df';ctx.font='900 15px Arial';ctx.fillText(`${item.rank}º`,x+24,yy);ctx.fillStyle='#e1f3f4';ctx.font='800 14px Arial';ctx.fillText(fit(item[nameKey]||'',w-160,'800 14px Arial'),x+62,yy);ctx.fillStyle='#8faeb4';ctx.font='600 12px Arial';ctx.textAlign='right';ctx.fillText(`${Number(item[valueKey]||0)} ${label}`,x+w-24,yy);ctx.textAlign='left'})};
+    extraCard(66,1650,462,'ARTISTAS MAIS REPETIDOS','🎤',artists,'artist','song_count','músicas');extraCard(552,1650,462,'JOGADORES COM MAIS REAÇÕES','💛',reactors,'name','reaction_count','reações');
+    card(66,2080,948,104);ctx.fillStyle='#65d2df';ctx.font='800 15px Arial';ctx.fillText('COMO A TURMA OUVIU',92,2117);ctx.fillStyle='#e8f6f7';ctx.font='700 18px Arial';ctx.fillText(`${totalRatings} notas em estrelas  ·  ${totalReactions} emojis extremos  ·  ${rounds.length} rodadas`,92,2156);
+    ctx.fillStyle='#83a4aa';ctx.font='600 13px Arial';ctx.fillText('o derradeiro jogo da música  ·  feito para compartilhar',66,2230);
     c.toBlob(blob=>{if(blob)downloadBlob(`o-derradeiro-jogo-${game?.code||'resultado'}.png`,blob);else alert('Não foi possível gerar o PNG.')},'image/png');
   }catch(e){alert(e.message||'Não foi possível exportar a imagem.')}
 }
@@ -1828,7 +1988,7 @@ $('monitorGo').onclick=enterMonitor;
 $('monitorCode').oninput=()=>{$('monitorCode').value=$('monitorCode').value.replace(/[^a-z]/gi,'').toUpperCase().slice(0,5)};
 $('joinBtn').onclick=joinRoom;$('roomCode').value=roomFromUrl();$('roomCode').oninput=()=>{$('roomCode').value=$('roomCode').value.replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,5)};$('recoveryInput').oninput=()=>{$('recoveryInput').value=$('recoveryInput').value.replace(/[^a-f0-9]/gi,'').toUpperCase().slice(0,12)};$('showRecoveryPanel').onclick=()=>{$('recoveryPanel').classList.toggle('hidden');if(!$('recoveryPanel').classList.contains('hidden'))$('recoveryInput').focus()};$('recoverySubmit').onclick=claimReturnSession;
 $('adminBtn').onclick=()=>{$('adminModal').classList.add('show');$('adminMode').dispatchEvent(new Event('change'))};$('closeAdmin').onclick=()=>$('adminModal').classList.remove('show');$('adminMode').onchange=()=>{const create=$('adminMode').value==='create';$('adminCodeWrap').classList.toggle('hidden',create);$('adminTitleWrap').classList.toggle('hidden',!create);if(create)$('adminTitle').value=`${APP_NAME} — edição ${APP_YEAR}`};$('adminGo').onclick=createOrEnterAdmin;
-$('startBtn').onclick=startRound;$('plus15').onclick=plus15;$('endBtn').onclick=endRound;$('revealOwnerBtn').onclick=revealOwner;$('pConfirm').onclick=vote;$('songSelect').onchange=()=>{selectedNextSongId=$('songSelect').value||null;renderSongPreview()};
+$('startBtn').onclick=startRound;$('plus15').onclick=plus15;$('revealSongBtn').onclick=revealSong;$('endBtn').onclick=endRound;$('revealOwnerBtn').onclick=revealOwner;$('grantLoveBtn').onclick=()=>grantExtraReaction('love');$('grantHateBtn').onclick=()=>grantExtraReaction('hate');$('pConfirm').onclick=vote;$('songSelect').onchange=()=>{selectedNextSongId=$('songSelect').value||null;renderSongPreview()};
 $('addSong').onclick=async()=>{try{const url=$('sSpotify').value.trim(),owner=$('sOwner').value.trim();if(!url||!owner)return alert('Informe o link do Spotify e o(s) dono(s). Use | para separar vários nomes.');await addSpotifySong(url,owner);$('sOwner').value='';$('sSpotify').value='';await refreshAdmin()}catch(e){alert(e.message)}};
 $('importBtn').onclick=()=>$('csvFile').click();$('csvFile').onchange=async e=>{const input=e.target,file=input.files?.[0];if(!file)return;try{await importCsv(file)}catch(err){alert(err.message)}finally{input.value=''}};
 $('copyRoom').onclick=async()=>{try{await navigator.clipboard.writeText(game.code);$('copyRoom').textContent='Copiado ✓';setTimeout(()=>$('copyRoom').textContent='Copiar código',1000)}catch{alert(game.code)}};
